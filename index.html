@@ -2533,20 +2533,12 @@
   .about-canvas.design-canvas--light{border-bottom:0;} .about-canvas.design-canvas--dark{border-bottom:0;}
   /* hidden illustrations: a few empty grid boxes hold an artwork; hover (tap) one and it opens out full */
   #view-about > .gx-layer{position:absolute;inset:0;pointer-events:none;z-index:3;}
-  .gx-cell{position:absolute;width:39px;height:39px;pointer-events:auto;cursor:pointer;border:0;padding:0;
-    background:color-mix(in srgb, var(--violet) 7%, transparent);transition:background .25s ease;}
-  .gx-cell::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
-    background:var(--violet);opacity:.55;animation:gxPulse 2.8s ease-in-out infinite;}
-  .gx-cell:hover,.gx-cell.on{background:color-mix(in srgb, var(--violet) 22%, transparent);}
-  .gx-cell:hover::after,.gx-cell.on::after{opacity:1;animation:none;transform:scale(1.4);}
-  .gx-cell:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-  @keyframes gxPulse{0%,100%{transform:scale(1);opacity:.4;}50%{transform:scale(1.6);opacity:.85;}}
-  .gx-card{position:fixed;z-index:60;width:clamp(200px,20vw,280px);aspect-ratio:900/1289;border-radius:12px;overflow:hidden;pointer-events:none;
-    background:var(--paper-raised);box-shadow:0 1px 2px rgba(23,23,28,.1),0 28px 60px -24px rgba(23,23,28,.5);
-    opacity:0;transform:scale(.86);transition:opacity .25s ease,transform .45s cubic-bezier(.2,.8,.2,1);}
-  .gx-card.show{opacity:1;transform:none;}
-  .gx-card img{display:block;width:100%;height:100%;object-fit:cover;}
-  @media (prefers-reduced-motion:reduce){ .gx-cell::after{animation:none;} .gx-card{transition:opacity .2s ease;transform:none;} }
+  .gx-cell{position:absolute;width:39px;height:39px;pointer-events:auto;cursor:pointer;border:0;padding:0;border-radius:2px;
+    background:var(--paper-raised) center 30%/cover no-repeat;box-shadow:0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
+    filter:grayscale(1) contrast(1.05);opacity:.72;transition:filter .3s ease,opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;}
+  .gx-cell:hover,.gx-cell.on{filter:none;opacity:1;transform:scale(1.18);z-index:2;box-shadow:0 0 0 2px var(--violet),0 8px 18px -8px rgba(23,23,28,.5);}
+  .gx-cell:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  @media (prefers-reduced-motion:reduce){ .gx-cell{transition:none;} }
   #view-about{display:none;}
   body.on-about #view-home{display:none;}
   body.on-about #view-about{display:block;}
@@ -12343,59 +12335,57 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
 })();</script>
 <script>(function(){
   var v=document.getElementById('view-about'); if(!v) return;
-  var IMGS=['illus-01','illus-02','illus-03','illus-04','illus-05','illus-06'].map(function(n){return 'assets/images/'+n+'.jpg';});
-  var layer=document.createElement('div'); layer.className='gx-layer'; layer.setAttribute('aria-hidden','false'); v.appendChild(layer);
-  var card=document.createElement('div'); card.className='gx-card'; card.setAttribute('aria-hidden','true'); var cimg=document.createElement('img'); cimg.alt=''; card.appendChild(cimg); document.body.appendChild(card);
-  IMGS.forEach(function(u){ var i=new Image(); i.src=u; });   // warm the cache so the reveal is instant
-  var active=null;
-  function show(cell){ active=cell; layer.querySelectorAll('.gx-cell.on').forEach(function(c){c.classList.remove('on');}); cell.classList.add('on');
-    cimg.src=cell.dataset.src; var r=cell.getBoundingClientRect(), cw=card.offsetWidth, ch=card.offsetHeight, gap=14, vw=innerWidth, vh=innerHeight;
-    var left=(r.right+gap+cw<vw-8)?r.right+gap:(r.left-gap-cw>8?r.left-gap-cw:(vw-cw)/2);
-    var top=Math.min(vh-ch-8,Math.max(80,r.top+r.height/2-ch/2));
-    card.style.left=left+'px'; card.style.top=top+'px';
-    card.style.transformOrigin=((r.left+r.width/2-left)/cw*100)+'% '+((r.top+r.height/2-top)/ch*100)+'%';
-    requestAnimationFrame(function(){card.classList.add('show');}); }
-  function hide(){ active=null; card.classList.remove('show'); layer.querySelectorAll('.gx-cell.on').forEach(function(c){c.classList.remove('on');}); }
-  addEventListener('scroll',function(){ if(active) hide(); },{passive:true});
-  document.addEventListener('click',function(e){ if(active&&!e.target.closest('.gx-cell')) hide(); });
-  // find empty grid boxes: no text, image, card or panel inside (with a little breathing room), then scatter six of them
+  var IMGS=['illus-06','illus-01','illus-02','illus-03','illus-04','illus-05'].map(function(n){return 'assets/images/'+n+'.jpg';});
+  var CAP='assets/images/about-illustration-4k.jpg';
+  var layer=document.createElement('div'); layer.className='gx-layer'; v.appendChild(layer);
+  IMGS.forEach(function(u){ var i=new Image(); i.src=u; });   // warm the cache so a swap is instant
+  var photo=v.querySelector('.ab2-photo'), col=v.querySelector('.ab2-card2-color'), active=null, wasReal=false;
+  // pick: the hero card shows this artwork in full colour (tags switch to colour, exactly like the cap illustration)
+  function pick(cell){ if(!photo||!col) return; if(!active) wasReal=photo.classList.contains('is-real');
+    layer.querySelectorAll('.gx-cell.on').forEach(function(c){c.classList.remove('on');}); cell.classList.add('on'); active=cell;
+    col.src=cell.dataset.src; photo.classList.add('is-real'); }
+  function drop(){ if(!active) return; active.classList.remove('on'); active=null;
+    if(col) col.src=CAP; if(photo&&!wasReal) photo.classList.remove('is-real'); }
+  document.addEventListener('click',function(e){ if(active&&!e.target.closest('.gx-cell')) drop(); });
+  // find empty grid boxes inside the first screen (never on the portrait, the text, the card or the tags)
   function place(){
     if(!document.body.classList.contains('on-about')) return;
-    layer.innerHTML=''; hide();
-    var canvas=v.querySelector('.about-canvas'); if(!canvas||!canvas.offsetHeight) return;
-    var vb=v.getBoundingClientRect(), ox=canvas.offsetLeft, W=canvas.offsetWidth, H=canvas.offsetHeight, S=40, pad=14;
+    drop(); layer.innerHTML='';
+    var canvas=v.querySelector('.about-canvas'), ab=v.querySelector('.ab2'); if(!canvas||!canvas.offsetHeight||!ab) return;
+    var vb=v.getBoundingClientRect(), A=ab.getBoundingClientRect(), ox=canvas.offsetLeft, S=40, pad=12;
+    var ax0=A.left-vb.left, ay0=A.top-vb.top+8, ax1=A.right-vb.left, ay1=A.bottom-vb.top-8;
     var rects=[];
-    v.querySelectorAll('*').forEach(function(el){
-      if(el.closest('.gx-layer')||el.classList.contains('about-canvas')) return;
+    ab.querySelectorAll('*').forEach(function(el){
       var cs=getComputedStyle(el); if(cs.display==='none'||cs.visibility==='hidden') return;
-      var own=/^(IMG|SVG|CANVAS|VIDEO|BUTTON|INPUT|PICTURE)$/i.test(el.tagName)||cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.backgroundImage!=='none'||parseFloat(cs.borderTopWidth)>0||parseFloat(cs.borderBottomWidth)>0;
+      var own=/^(IMG|SVG|CANVAS|VIDEO|BUTTON|A)$/i.test(el.tagName)||cs.backgroundColor!=='rgba(0, 0, 0, 0)'||parseFloat(cs.borderTopWidth)>0;
       if(!own){ for(var k=0;k<el.childNodes.length;k++){ var n=el.childNodes[k]; if(n.nodeType===3&&n.textContent.trim()){own=true;break;} } }
       if(!own) return; var r=el.getBoundingClientRect(); if(r.width<2||r.height<2) return;
       rects.push([r.left-vb.left-pad,r.top-vb.top-pad,r.right-vb.left+pad,r.bottom-vb.top+pad]);
     });
-    var ab=v.querySelector('.ab2'); if(ab){ var a=ab.getBoundingClientRect(); rects.push([a.left-vb.left,a.top-vb.top-40,a.right-vb.left,a.bottom-vb.top]); }   // never on the hero
-    var cols=Math.floor(W/S), rows=Math.floor(H/S), free=[];
-    for(var rr=1;rr<rows-1;rr++) for(var cc=0;cc<cols;cc++){
-      var x0=ox+cc*S, y0=rr*S, x1=x0+S, y1=y0+S, hit=false;
-      if(x0<4||x1>v.offsetWidth+(-ox)-4) continue;
-      for(var q=0;q<rects.length;q++){ var R=rects[q]; if(x0<R[2]&&x1>R[0]&&y0<R[3]&&y1>R[1]){hit=true;break;} }
-      if(!hit) free.push([cc,rr]);
-    }
-    if(!free.length) return;
-    var picks=[], bands=IMGS.length, top=free[0][1], bot=free[free.length-1][1];
+    ['.ab2-text-in','.ab2-tags-box'].forEach(function(q){ var e=ab.querySelector(q); if(!e) return; var r=e.getBoundingClientRect();
+      rects.push([r.left-vb.left-24,r.top-vb.top-24,r.right-vb.left+24,r.bottom-vb.top+24]); });
+    // the portrait itself: the glyph figure sits in the middle of the left panel
+    var fr=ab.querySelector('.ab2-frame'); if(fr){ var f=fr.getBoundingClientRect(), fw=f.height*900/959; rects.push([f.left-vb.left+(f.width-fw)/2-12,f.top-vb.top,f.left-vb.left+(f.width+fw)/2+12,f.bottom-vb.top]); }
+    var free=[];
+    for(var y=Math.ceil(ay0/S)*S; y+S<=ay1; y+=S) for(var x=ox+Math.ceil((ax0-ox)/S)*S; x+S<=ax1; x+=S){
+      if(x<8||x+S>v.offsetWidth-ox-8) continue; var hit=false;
+      for(var q=0;q<rects.length;q++){ var R=rects[q]; if(x<R[2]&&x+S>R[0]&&y<R[3]&&y+S>R[1]){hit=true;break;} }
+      if(!hit) free.push([x,y]); }
+    // random, but spread out: no two boxes closer than two grid steps
+    free.sort(function(){return Math.random()-.5;}); var picks=[];
+    for(var i=0;i<free.length&&picks.length<IMGS.length;i++){ var F=free[i];
+      if(picks.every(function(P){return Math.abs(P[0]-F[0])>S*2||Math.abs(P[1]-F[1])>S*2;})) picks.push(F); }
     var order=IMGS.slice().sort(function(){return Math.random()-.5;});
-    for(var b=0;b<bands;b++){ var lo=top+(bot-top)*b/bands, hi=top+(bot-top)*(b+1)/bands;
-      var pool=free.filter(function(f){return f[1]>=lo&&f[1]<hi&&picks.every(function(p){return Math.abs(p[1]-f[1])>3||Math.abs(p[0]-f[0])>3;});});
-      if(pool.length) picks.push(pool[Math.floor(Math.random()*pool.length)]); }
-    picks.forEach(function(f,i){ var c=document.createElement('button'); c.type='button'; c.className='gx-cell'; c.dataset.src=order[i%order.length];
-      c.setAttribute('aria-label','Hidden illustration — reveal'); c.style.left=(ox+f[0]*S+1)+'px'; c.style.top=(f[1]*S+1)+'px';
-      c.addEventListener('mouseenter',function(){show(c);}); c.addEventListener('mouseleave',function(){ if(matchMedia('(hover:hover)').matches) hide(); });
-      c.addEventListener('focus',function(){show(c);}); c.addEventListener('blur',hide);
-      c.addEventListener('click',function(e){ e.stopPropagation(); if(active===c) hide(); else show(c); });
+    picks.forEach(function(F,i){ var c=document.createElement('button'); c.type='button'; c.className='gx-cell'; c.dataset.src=order[i];
+      c.style.backgroundImage='url('+order[i]+')'; c.setAttribute('aria-label','Show illustration '+(i+1)+' in the portrait card');
+      c.style.left=(F[0]+1)+'px'; c.style.top=(F[1]+1)+'px';
+      c.addEventListener('mouseenter',function(){pick(c);}); c.addEventListener('mouseleave',function(){ if(matchMedia('(hover:hover)').matches) drop(); });
+      c.addEventListener('focus',function(){pick(c);}); c.addEventListener('blur',drop);
+      c.addEventListener('click',function(e){ e.stopPropagation(); if(active===c) drop(); else pick(c); });
       layer.appendChild(c); });
   }
-  var t; function soon(){ clearTimeout(t); t=setTimeout(place,500); }
-  new MutationObserver(function(){ if(document.body.classList.contains('on-about')) soon(); else hide(); }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  var t; function soon(){ clearTimeout(t); t=setTimeout(place,600); }
+  new MutationObserver(function(){ if(document.body.classList.contains('on-about')) soon(); else drop(); }).observe(document.body,{attributes:true,attributeFilter:['class']});
   addEventListener('resize',soon); addEventListener('load',soon); soon();
 })();</script>
 </body>
