@@ -1981,7 +1981,7 @@
     -webkit-mask-image:radial-gradient(circle var(--mr) at var(--mx) var(--my),#000 98%,transparent 100%);
             mask-image:radial-gradient(circle var(--mr) at var(--mx) var(--my),#000 98%,transparent 100%);
     -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
-  .ab2-half--color img{left:0;transform:none;width:100%;height:100%;object-fit:cover;object-position:50% 38%;}
+  .ab2-half--color img{left:0;transform:none;width:100%;height:100%;object-fit:contain;object-position:50% 50%;}
   .ab2-photo.is-real .ab2-half--color{-webkit-mask-image:none;mask-image:none;}
   @media (hover:hover){ .ab2-frame{cursor:none;} }
   .ab2-cursor{z-index:6;}
@@ -12232,22 +12232,28 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   function buildIllus(){
     if(!ctx2||!ill.naturalWidth) return; var b=frame.getBoundingClientRect(), w=b.width, h=b.height; if(!w||!h) return;
     var r=Math.min(2,window.devicePixelRatio||1); cv2.width=Math.round(w*r); cv2.height=Math.round(h*r);
-    var cell=w<600?2.9:3.4, cols=Math.ceil(w/cell), rows=Math.ceil(h/cell);
-    var sc=Math.max(w/ill.naturalWidth,h/ill.naturalHeight), dw=ill.naturalWidth*sc, dh=ill.naturalHeight*sc, dx=(w-dw)*0.5, dy=(h-dh)*0.38;
+    // contain-fit: the whole illustration, centred, never zoomed — matches the colour layer exactly
+    var sc=Math.min(w/ill.naturalWidth,h/ill.naturalHeight), dw=ill.naturalWidth*sc, dh=ill.naturalHeight*sc, dx=(w-dw)/2, dy=(h-dh)/2;
+    var cell=w<600?2:2.3, cols=Math.ceil(dw/cell), rows=Math.ceil(dh/cell);
     var oc=document.createElement('canvas'); oc.width=cols; oc.height=rows; var o=oc.getContext('2d'); o.imageSmoothingQuality='high';
-    o.drawImage(ill,dx/cell,dy/cell,dw/cell,dh/cell);
-    var d=o.getImageData(0,0,cols,rows).data, N=cols*rows, L=new Float32Array(N), V=new Float32Array(N), E=new Float32Array(N);
-    for(var z=0;z<N;z++){var r0=d[z*4],g0=d[z*4+1],b0=d[z*4+2];L[z]=(0.299*r0+0.587*g0+0.114*b0)/255;V[z]=Math.max(r0,g0,b0)/255;}
-    for(var j=1;j<rows-1;j++)for(var i=1;i<cols-1;i++){var q=j*cols+i;
-      var gx=L[q-cols+1]+2*L[q+1]+L[q+cols+1]-L[q-cols-1]-2*L[q-1]-L[q+cols-1], gy=L[q+cols-1]+2*L[q+cols]+L[q+cols+1]-L[q-cols-1]-2*L[q-cols]-L[q-cols+1];
-      E[q]=Math.min(1,Math.sqrt(gx*gx+gy*gy)*0.9);}
+    o.drawImage(ill,0,0,cols,rows);
+    var d=o.getImageData(0,0,cols,rows).data, N=cols*rows, T=new Float32Array(N), S=new Float32Array(N);
+    for(var z=0;z<N;z++){var r0=d[z*4],g0=d[z*4+1],b0=d[z*4+2], lum=(0.299*r0+0.587*g0+0.114*b0)/255, v=Math.max(r0,g0,b0)/255;
+      // ink linework (low value) reads as dense stipple; colour fields get a lighter tone by luminance
+      var line=Math.pow(Math.max(0,1-v-0.06)/0.94,1.2);
+      T[z]=Math.min(1, line*0.92 + Math.pow(1-lum,1.6)*0.42);}
+    // soften the tone map (3x3) so fields shade smoothly instead of in blocks
+    for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var sum=0,c=0;for(var yy=-1;yy<=1;yy++)for(var xx=-1;xx<=1;xx++){var y2=j+yy,x2=i+xx;if(y2<0||y2>=rows||x2<0||x2>=cols)continue;var wt=(yy||xx)?1:4;sum+=T[y2*cols+x2]*wt;c+=wt;}S[j*cols+i]=sum/c;}
     ctx2.setTransform(r,0,0,r,0,0); ctx2.clearRect(0,0,w,h); ctx2.fillStyle=dark()?'#F8F7F4':'#17171C';
-    var path=new Path2D();
-    for(var j2=0;j2<rows;j2++)for(var i2=0;i2<cols;i2++){var z2=j2*cols+i2;
-      // ink drawing: black linework -> dense dots, colour fields -> light stipple
-      var lineT=Math.pow(Math.max(0,1-V[z2]-0.08)/0.92,1.1), t=Math.min(1,lineT*0.95+(1-L[z2])*0.2+E[z2]*0.22);
-      if(t<0.07) continue; var rad=cell*0.56*Math.sqrt(t), x=(i2+0.5)*cell, y=(j2+0.5)*cell;
-      path.moveTo(x+rad,y); path.arc(x,y,rad,0,6.2832);}
+    // error-diffusion stippling (Floyd–Steinberg, serpentine): even, natural dot spacing, crisp linework, no clumps
+    var path=new Path2D(), base=w<600?0.7:0.82, E=new Float32Array(S);
+    for(var j2=0;j2<rows;j2++){ var ltr=(j2%2===0);
+      for(var k=0;k<cols;k++){ var i2=ltr?k:cols-1-k, z2=j2*cols+i2, v=E[z2], on=v>0.5?1:0, err=v-on, dir=ltr?1:-1;
+        if(i2+dir>=0&&i2+dir<cols) E[z2+dir]+=err*7/16;
+        if(j2+1<rows){ if(i2-dir>=0&&i2-dir<cols) E[z2+cols-dir]+=err*3/16; E[z2+cols]+=err*5/16; if(i2+dir>=0&&i2+dir<cols) E[z2+cols+dir]+=err*1/16; }
+        if(!on) continue;
+        var n=z2*7+13, x=dx+(i2+0.5+(rnd(n+1)-0.5)*0.35)*cell, y=dy+(j2+0.5+(rnd(n+2)-0.5)*0.35)*cell, rad=base*(0.9+0.35*S[z2]);
+        path.moveTo(x+rad,y); path.arc(x,y,rad,0,6.2832); } }
     ctx2.fill(path);
   }
   if(ill.complete&&ill.naturalWidth) buildIllus(); else ill.onload=buildIllus;
