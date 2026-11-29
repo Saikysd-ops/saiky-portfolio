@@ -1989,6 +1989,12 @@
   /* glyph portrait: a canvas replaces the PNG once ready */
   .ab2-dots-cv{position:absolute;inset:0;width:100%;height:100%;display:none;}
   .ab2-photo.is-live .ab2-dots-cv{display:block;}
+  /* hover, like the home hero: the panel turns into the illustration drawn in dots; the big circle shows it in colour */
+  .ab2-illus-cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .45s ease;}
+  .ab2-dots-cv{transition:opacity .45s ease;}
+  .ab2-photo.is-hover .ab2-dots-cv{opacity:0;}
+  .ab2-photo.is-hover .ab2-illus-cv{opacity:1;}
+  .ab2-photo.is-scattered .ab2-tags{opacity:0;}
   .ab2-photo.is-live .ab2-half--dots img{display:none !important;}
   /* editorial callouts pinned to the portrait */
   .ab2-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:var(--ink);transition:opacity .5s ease;}
@@ -5080,7 +5086,7 @@
   <section class="ab2" aria-label="The short version">
     <div class="ab2-media">
       <div class="ab2-photo"><div class="ab2-frame" role="img" aria-label="Saikiran Desai, portrait drawn in design glyphs; hover or tap to reveal the colour illustration">
-        <div class="ab2-half ab2-half--dots" aria-hidden="true"><img class="ab2-dots-l" src="assets/images/about-portrait-dots.png" width="1800" height="1918" alt=""><img class="ab2-dots-d" src="assets/images/about-portrait-dots-light.png" width="1800" height="1918" alt="" loading="lazy"><canvas class="ab2-dots-cv"></canvas></div>
+        <div class="ab2-half ab2-half--dots" aria-hidden="true"><img class="ab2-dots-l" src="assets/images/about-portrait-dots.png" width="1800" height="1918" alt=""><img class="ab2-dots-d" src="assets/images/about-portrait-dots-light.png" width="1800" height="1918" alt="" loading="lazy"><canvas class="ab2-dots-cv"></canvas><canvas class="ab2-illus-cv"></canvas></div>
         <div class="ab2-half ab2-half--color" aria-hidden="true"><img src="assets/images/about-illustration-4k.jpg" width="2880" height="4075" alt="" decoding="async"></div>
       </div>
       <div class="ab2-tags" aria-hidden="true"><div class="ab2-tags-box">
@@ -12145,8 +12151,8 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     if(fc) fc.style.transform='translate('+x+'px,'+y+'px)';});
   frame.addEventListener('mouseenter',function(e){var b=frame.getBoundingClientRect();
     frame.style.setProperty('--mx',(e.clientX-b.left)+'px');frame.style.setProperty('--my',(e.clientY-b.top)+'px');
-    frame.style.setProperty('--mr',(b.width<600?90:130)+'px'); if(fc){fc.style.transform='translate('+(e.clientX-b.left)+'px,'+(e.clientY-b.top)+'px)';fc.classList.add('show');}});
-  frame.addEventListener('mouseleave',function(){frame.style.setProperty('--mr','0px'); if(fc) fc.classList.remove('show');});
+    p.classList.add('is-hover'); frame.style.setProperty('--mr',(b.width<600?110:170)+'px'); if(fc){fc.style.transform='translate('+(e.clientX-b.left)+'px,'+(e.clientY-b.top)+'px)';fc.classList.add('show');}});
+  frame.addEventListener('mouseleave',function(){p.classList.remove('is-hover'); frame.style.setProperty('--mr','0px'); if(fc) fc.classList.remove('show');});
   if(!cv||!cv.getContext) return;
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var ctx=cv.getContext('2d'), src=new Image(), G=[], W=0,H=0,dpr=1, ink='#17171C', played=false, t0=0, raf=0, seen=false;
@@ -12178,7 +12184,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
         sx:rnd(n+1)*W, sy:rnd(n+2)*H, sr:(rnd(n+3)-0.5)*6, dl:rnd(n+4)*0.45+ (y/H)*0.25});
     }
     ink=dk?'#F8F7F4':'#17171C'; p.classList.add('is-live');
-    if(played||reduce){ draw(1); p.classList.add('is-formed'); } else { draw(0); if(seen) play(); }
+    if(played||reduce){ draw(reduce?1:scrollProg()); p.classList.add('is-formed'); } else { draw(0); if(seen) play(); }
   }
   function ease(x){return 1-Math.pow(1-x,3);}
   function draw(prog){
@@ -12213,12 +12219,42 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   function play(){ if(played||!G.length) return;
     if(!loaderGone()){ var mo=new MutationObserver(function(){ if(loaderGone()){ mo.disconnect(); setTimeout(play,250); } }); mo.observe(document.body,{childList:true}); setTimeout(function(){mo.disconnect();play();},9000); return; }
     played=true; p.classList.add('is-forming'); t0=performance.now(); raf=requestAnimationFrame(step); }
-  function step(now){ var prog=Math.min(1,(now-t0)/DUR); draw(prog);
-    if(prog<1) raf=requestAnimationFrame(step); else { p.classList.remove('is-forming'); p.classList.add('is-formed'); } }
+  // scroll: the further the page moves down, the more the dots scatter; scrolling back up re-forms the portrait
+  function scrollProg(){ var span=Math.max(300,H*(W<600?1.15:0.7)); return Math.min(1,Math.max(0,1-(window.scrollY||0)/span)); }
+  function step(now){ var prog=Math.min(1,(now-t0)/DUR); draw(Math.min(prog,scrollProg()));
+    if(prog<1) raf=requestAnimationFrame(step); else { p.classList.remove('is-forming'); p.classList.add('is-formed'); onScroll(); } }
+  var sraf=0;
+  function onScroll(){ if(sraf||!p.classList.contains('is-formed')||reduce||!G.length) return;
+    sraf=requestAnimationFrame(function(){ sraf=0; if(!frame.getBoundingClientRect().width) return; var pr=scrollProg(); draw(pr); p.classList.toggle('is-scattered',pr<0.92); }); }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  var cv2=p.querySelector('.ab2-illus-cv'), ctx2=cv2&&cv2.getContext('2d'), ill=new Image();
+  ill.src='assets/images/about-illustration-4k.jpg';
+  function buildIllus(){
+    if(!ctx2||!ill.naturalWidth) return; var b=frame.getBoundingClientRect(), w=b.width, h=b.height; if(!w||!h) return;
+    var r=Math.min(2,window.devicePixelRatio||1); cv2.width=Math.round(w*r); cv2.height=Math.round(h*r);
+    var cell=w<600?2.9:3.4, cols=Math.ceil(w/cell), rows=Math.ceil(h/cell);
+    var sc=Math.max(w/ill.naturalWidth,h/ill.naturalHeight), dw=ill.naturalWidth*sc, dh=ill.naturalHeight*sc, dx=(w-dw)*0.5, dy=(h-dh)*0.38;
+    var oc=document.createElement('canvas'); oc.width=cols; oc.height=rows; var o=oc.getContext('2d'); o.imageSmoothingQuality='high';
+    o.drawImage(ill,dx/cell,dy/cell,dw/cell,dh/cell);
+    var d=o.getImageData(0,0,cols,rows).data, N=cols*rows, L=new Float32Array(N), V=new Float32Array(N), E=new Float32Array(N);
+    for(var z=0;z<N;z++){var r0=d[z*4],g0=d[z*4+1],b0=d[z*4+2];L[z]=(0.299*r0+0.587*g0+0.114*b0)/255;V[z]=Math.max(r0,g0,b0)/255;}
+    for(var j=1;j<rows-1;j++)for(var i=1;i<cols-1;i++){var q=j*cols+i;
+      var gx=L[q-cols+1]+2*L[q+1]+L[q+cols+1]-L[q-cols-1]-2*L[q-1]-L[q+cols-1], gy=L[q+cols-1]+2*L[q+cols]+L[q+cols+1]-L[q-cols-1]-2*L[q-cols]-L[q-cols+1];
+      E[q]=Math.min(1,Math.sqrt(gx*gx+gy*gy)*0.9);}
+    ctx2.setTransform(r,0,0,r,0,0); ctx2.clearRect(0,0,w,h); ctx2.fillStyle=dark()?'#F8F7F4':'#17171C';
+    var path=new Path2D();
+    for(var j2=0;j2<rows;j2++)for(var i2=0;i2<cols;i2++){var z2=j2*cols+i2;
+      // ink drawing: black linework -> dense dots, colour fields -> light stipple
+      var lineT=Math.pow(Math.max(0,1-V[z2]-0.08)/0.92,1.1), t=Math.min(1,lineT*0.95+(1-L[z2])*0.2+E[z2]*0.22);
+      if(t<0.07) continue; var rad=cell*0.56*Math.sqrt(t), x=(i2+0.5)*cell, y=(j2+0.5)*cell;
+      path.moveTo(x+rad,y); path.arc(x,y,rad,0,6.2832);}
+    ctx2.fill(path);
+  }
+  if(ill.complete&&ill.naturalWidth) buildIllus(); else ill.onload=buildIllus;
   if(src.complete&&src.naturalWidth) build(); else src.onload=build;
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting&&e.boundingClientRect.width){ seen=true; if(!G.length) build(); else play(); } });},{threshold:0.25}).observe(frame); } else { seen=true; }
-  if(window.ResizeObserver){var rt;new ResizeObserver(function(){clearTimeout(rt);rt=setTimeout(build,120);}).observe(frame);}
-  new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(window.ResizeObserver){var rt;new ResizeObserver(function(){clearTimeout(rt);rt=setTimeout(function(){build();buildIllus();},120);}).observe(frame);}
+  new MutationObserver(function(){build();buildIllus();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();</script>
 </body>
 </html>
