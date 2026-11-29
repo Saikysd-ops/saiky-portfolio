@@ -2538,6 +2538,8 @@
     background:var(--paper-raised) center 30%/cover no-repeat;box-shadow:0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent);
     filter:grayscale(1) contrast(1.05);opacity:.72;transition:filter .3s ease,opacity .3s ease,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;}
   .gx-cell:hover,.gx-cell.on{filter:none;opacity:1;transform:scale(1.18);z-index:2;box-shadow:0 0 0 2px var(--violet),0 8px 18px -8px rgba(23,23,28,.5);}
+  .gx-cell--dots{background:var(--paper-raised) url(assets/images/about-portrait-dots.png) center 18%/170% auto no-repeat;}
+  :root[data-theme="dark"] .gx-cell--dots{background-image:url(assets/images/about-portrait-dots-light.png);background-color:#17171C;}
   .gx-cell:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
   @media (prefers-reduced-motion:reduce){ .gx-cell{transition:none;} }
   #view-about{display:none;}
@@ -12340,16 +12342,17 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   var SET={'assets/images/illus-06.jpg':{c:'assets/images/about-illustration-4k.jpg',g:'assets/images/about-illustration-grain.jpg'}};
   IMGS.slice(1).forEach(function(u){ SET[u]={c:u,g:u.replace('.jpg','-grain.jpg')}; });
   var CAP=SET[IMGS[0]];
+  var DEF='default'; IMGS.push(DEF);   // the dotted portrait itself — picking it returns to the default
   var layer=document.createElement('div'); layer.className='gx-layer'; v.appendChild(layer);
-  var photo=v.querySelector('.ab2-photo'), col=v.querySelector('.ab2-card2-color'), grn=v.querySelector('.ab2-card2-grain'), active=null, chosen=null;
+  var photo=v.querySelector('.ab2-photo'), col=v.querySelector('.ab2-card2-color'), grn=v.querySelector('.ab2-card2-grain'), active=null, chosen='default';
   // pick: the card switches to this artwork and stays — grainy B&W, colour through the cursor circle — until another box is picked
-  function pick(src){ if(!photo||!col||!grn) return; chosen=src; var S2=SET[src];
+  function pick(src){ if(!photo||!col||!grn) return; if(src===DEF){ unpin(); return; } chosen=src; var S2=SET[src];
     var pre=new Image(); pre.src=S2.g; (new Image()).src=S2.c;
     var go=function(){ grn.src=S2.g; col.src=S2.c; photo.classList.add('is-pinned'); };
     if(pre.complete) go(); else { pre.onload=go; pre.onerror=go; }
     layer.querySelectorAll('.gx-cell').forEach(function(c){ c.classList.toggle('on',c.dataset.src===src); }); }
-  function unpin(){ chosen=null; if(grn) grn.src=CAP.g; if(col) col.src=CAP.c; if(photo) photo.classList.remove('is-pinned');
-    layer.querySelectorAll('.gx-cell.on').forEach(function(c){c.classList.remove('on');}); }
+  function unpin(){ chosen=DEF; if(grn) grn.src=CAP.g; if(col) col.src=CAP.c; if(photo) photo.classList.remove('is-pinned');
+    layer.querySelectorAll('.gx-cell').forEach(function(c){ c.classList.toggle('on',c.dataset.src===DEF); }); }
   // find empty grid boxes inside the first screen (never on the portrait, the text, the card or the tags)
   function place(){
     if(!document.body.classList.contains('on-about')) return;
@@ -12383,11 +12386,11 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
       if(picks.indexOf(F)<0&&picks.every(function(P){return Math.hypot(P[0]-F[0],P[1]-F[1])>S*gap;})) picks.push(F); } });
     var order=IMGS.slice();
     picks.forEach(function(F,i){ var c=document.createElement('button'); c.type='button'; c.className='gx-cell'; c.dataset.src=order[i];
-      c.style.backgroundImage='url('+order[i]+')'; c.setAttribute('aria-label','Show illustration '+(i+1)+' in the portrait card');
+      if(order[i]===DEF){ c.classList.add('gx-cell--dots'); c.setAttribute('data-default',''); } else c.style.backgroundImage='url('+order[i]+')'; c.setAttribute('aria-label',order[i]===DEF?'Show the dotted portrait (default)':'Show illustration '+(i+1)+' in the portrait card');
       c.style.left=(F[0]+1)+'px'; c.style.top=(F[1]+1)+'px';
       c.addEventListener('mouseenter',function(){ if(chosen!==c.dataset.src) pick(c.dataset.src); });
       c.addEventListener('focus',function(){ if(chosen!==c.dataset.src) pick(c.dataset.src); });
-      c.addEventListener('click',function(e){ e.stopPropagation(); if(chosen===c.dataset.src&&!matchMedia('(hover:hover)').matches) unpin(); else pick(c.dataset.src); });
+      c.addEventListener('click',function(e){ e.stopPropagation(); if(chosen===c.dataset.src&&c.dataset.src!==DEF&&!matchMedia('(hover:hover)').matches) unpin(); else pick(c.dataset.src); });
       if(chosen===c.dataset.src) c.classList.add('on');
       layer.appendChild(c); });
   }
