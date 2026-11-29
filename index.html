@@ -1986,7 +1986,7 @@
   /* hover, like the home hero: the panel turns into the illustration drawn in dots; the big circle shows it in colour */
   .ab2-illus-cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .45s ease;}
   .ab2-dots-cv{transition:opacity .45s ease;}
-  .ab2-photo.is-hover .ab2-dots-cv,.ab2-photo.is-real .ab2-dots-cv{opacity:0;}
+  .ab2-photo.is-hover .ab2-dots-cv,.ab2-photo.is-real .ab2-dots-cv,.ab2-photo.is-pinned .ab2-dots-cv{opacity:0;}
   /* hover card — the home hero's treatment: a grainy B&W illustration card that eases in, tilts with the cursor,
      and shows the colour illustration through a circle that follows the cursor */
   .ab2-card2{position:absolute;inset:clamp(20px,4.5svh,48px) clamp(16px,3vw,48px);display:flex;align-items:center;justify-content:center;
@@ -1994,9 +1994,10 @@
   .ab2-card2-in{position:relative;height:min(74%,620px);max-width:82%;aspect-ratio:1400/1981;border-radius:12px;overflow:hidden;
     box-shadow:0 1px 2px rgba(23,23,28,.08),0 24px 50px -24px rgba(23,23,28,.45);
     transform:translateY(18px) scale(.94) rotate(-1.5deg);transition:transform .7s cubic-bezier(.2,.8,.2,1);will-change:transform;}
-  .ab2-photo.is-hover .ab2-card2,.ab2-photo.is-real .ab2-card2{opacity:1;}
+  .ab2-photo.is-hover .ab2-card2,.ab2-photo.is-real .ab2-card2,.ab2-photo.is-pinned .ab2-card2{opacity:1;}
   .ab2-photo.is-hover .ab2-card2-in{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.0);transition:transform .14s ease-out;}
   .ab2-photo.is-real .ab2-card2-in{transform:none;}
+  .ab2-photo.is-pinned:not(.is-hover) .ab2-card2-in{transform:none;}
   .ab2-card2-in img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;}
   .ab2-card2-color{-webkit-mask-image:radial-gradient(circle var(--mr) at var(--cx,50%) var(--cy,50%),#000 98%,transparent 100%);
             mask-image:radial-gradient(circle var(--mr) at var(--cx,50%) var(--cy,50%),#000 98%,transparent 100%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
@@ -2006,10 +2007,10 @@
   @media (max-width:860px){ .ab2-card2{inset:22px 16px;} .ab2-card2-in{height:88%;} .ab2-tags-box{height:calc((100% - 44px) * .88);} }
   /* tags switch to the hero's coloured tags while the card is up */
   .ab2-st > span{transition:opacity .6s ease,translate .7s cubic-bezier(.2,.7,.2,1),background .35s ease,color .35s ease,border-color .35s ease,text-shadow .35s ease;}
-  .ab2-photo.is-hover .ab2-st--a > span,.ab2-photo.is-real .ab2-st--a > span{background:var(--tag-primary-bg);color:var(--tag-primary-text);border:1px solid var(--tag-primary-border);text-shadow:none;}
-  .ab2-photo.is-hover .ab2-st--b > span,.ab2-photo.is-real .ab2-st--b > span{background:var(--tag-neutral-bg);color:var(--tag-neutral-text);border:1px solid var(--tag-neutral-border);backdrop-filter:blur(10px);}
-  .ab2-photo.is-hover .ab2-st--c > span,.ab2-photo.is-real .ab2-st--c > span{background:var(--tag-dark-bg);color:var(--tag-dark-text);border:1px solid var(--tag-dark-border);}
-  .ab2-photo.is-hover .ab2-st--b i,.ab2-photo.is-real .ab2-st--b i{color:var(--violet);}
+  .ab2-photo.is-hover .ab2-st--a > span,.ab2-photo.is-real .ab2-st--a > span,.ab2-photo.is-pinned .ab2-st--a > span{background:var(--tag-primary-bg);color:var(--tag-primary-text);border:1px solid var(--tag-primary-border);text-shadow:none;}
+  .ab2-photo.is-hover .ab2-st--b > span,.ab2-photo.is-real .ab2-st--b > span,.ab2-photo.is-pinned .ab2-st--b > span{background:var(--tag-neutral-bg);color:var(--tag-neutral-text);border:1px solid var(--tag-neutral-border);backdrop-filter:blur(10px);}
+  .ab2-photo.is-hover .ab2-st--c > span,.ab2-photo.is-real .ab2-st--c > span,.ab2-photo.is-pinned .ab2-st--c > span{background:var(--tag-dark-bg);color:var(--tag-dark-text);border:1px solid var(--tag-dark-border);}
+  .ab2-photo.is-hover .ab2-st--b i,.ab2-photo.is-real .ab2-st--b i,.ab2-photo.is-pinned .ab2-st--b i{color:var(--violet);}
   .ab2-photo.is-scattered .ab2-tags{opacity:0;}
   .ab2-photo.is-live .ab2-half--dots img{display:none !important;}
   /* editorial callouts pinned to the portrait */
@@ -12336,21 +12337,23 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
 <script>(function(){
   var v=document.getElementById('view-about'); if(!v) return;
   var IMGS=['illus-06','illus-01','illus-02','illus-03','illus-04','illus-05'].map(function(n){return 'assets/images/'+n+'.jpg';});
-  var CAP='assets/images/about-illustration-4k.jpg';
+  var SET={'assets/images/illus-06.jpg':{c:'assets/images/about-illustration-4k.jpg',g:'assets/images/about-illustration-grain.jpg'}};
+  IMGS.slice(1).forEach(function(u){ SET[u]={c:u,g:u.replace('.jpg','-grain.jpg')}; });
+  var CAP=SET[IMGS[0]];
   var layer=document.createElement('div'); layer.className='gx-layer'; v.appendChild(layer);
-  IMGS.forEach(function(u){ var i=new Image(); i.src=u; });   // warm the cache so a swap is instant
-  var photo=v.querySelector('.ab2-photo'), col=v.querySelector('.ab2-card2-color'), active=null, wasReal=false;
-  // pick: the hero card shows this artwork in full colour (tags switch to colour, exactly like the cap illustration)
-  function pick(cell){ if(!photo||!col) return; if(!active) wasReal=photo.classList.contains('is-real');
-    layer.querySelectorAll('.gx-cell.on').forEach(function(c){c.classList.remove('on');}); cell.classList.add('on'); active=cell;
-    col.src=cell.dataset.src; photo.classList.add('is-real'); }
-  function drop(){ if(!active) return; active.classList.remove('on'); active=null;
-    if(col) col.src=CAP; if(photo&&!wasReal) photo.classList.remove('is-real'); }
-  document.addEventListener('click',function(e){ if(active&&!e.target.closest('.gx-cell')) drop(); });
+  var photo=v.querySelector('.ab2-photo'), col=v.querySelector('.ab2-card2-color'), grn=v.querySelector('.ab2-card2-grain'), active=null, chosen=null;
+  // pick: the card switches to this artwork and stays — grainy B&W, colour through the cursor circle — until another box is picked
+  function pick(src){ if(!photo||!col||!grn) return; chosen=src; var S2=SET[src];
+    var pre=new Image(); pre.src=S2.g; (new Image()).src=S2.c;
+    var go=function(){ grn.src=S2.g; col.src=S2.c; photo.classList.add('is-pinned'); };
+    if(pre.complete) go(); else { pre.onload=go; pre.onerror=go; }
+    layer.querySelectorAll('.gx-cell').forEach(function(c){ c.classList.toggle('on',c.dataset.src===src); }); }
+  function unpin(){ chosen=null; if(grn) grn.src=CAP.g; if(col) col.src=CAP.c; if(photo) photo.classList.remove('is-pinned');
+    layer.querySelectorAll('.gx-cell.on').forEach(function(c){c.classList.remove('on');}); }
   // find empty grid boxes inside the first screen (never on the portrait, the text, the card or the tags)
   function place(){
     if(!document.body.classList.contains('on-about')) return;
-    drop(); layer.innerHTML='';
+    layer.innerHTML='';
     var canvas=v.querySelector('.about-canvas'), ab=v.querySelector('.ab2'); if(!canvas||!canvas.offsetHeight||!ab) return;
     var vb=v.getBoundingClientRect(), A=ab.getBoundingClientRect(), ox=canvas.offsetLeft, S=40, pad=12;
     var ax0=A.left-vb.left, ay0=A.top-vb.top+8, ax1=A.right-vb.left, ay1=A.bottom-vb.top-8;
@@ -12372,20 +12375,24 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
       for(var q=0;q<rects.length;q++){ var R=rects[q]; if(x<R[2]&&x+S>R[0]&&y<R[3]&&y+S>R[1]){hit=true;break;} }
       if(!hit) free.push([x,y]); }
     // random, but spread out: no two boxes closer than two grid steps
-    free.sort(function(){return Math.random()-.5;}); var picks=[];
-    for(var i=0;i<free.length&&picks.length<IMGS.length;i++){ var F=free[i];
-      if(picks.every(function(P){return Math.abs(P[0]-F[0])>S*2||Math.abs(P[1]-F[1])>S*2;})) picks.push(F); }
-    var order=IMGS.slice().sort(function(){return Math.random()-.5;});
+    // stable scatter: a fixed seed, and boxes kept well apart (falls back to closer spacing only if space is tight)
+    var seed=20251129; function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
+    for(var z=free.length-1;z>0;z--){ var j=Math.floor(rnd()*(z+1)); var tmp=free[z]; free[z]=free[j]; free[j]=tmp; }
+    var picks=[];
+    [5,4,3,2].forEach(function(gap){ for(var i=0;i<free.length&&picks.length<IMGS.length;i++){ var F=free[i];
+      if(picks.indexOf(F)<0&&picks.every(function(P){return Math.hypot(P[0]-F[0],P[1]-F[1])>S*gap;})) picks.push(F); } });
+    var order=IMGS.slice();
     picks.forEach(function(F,i){ var c=document.createElement('button'); c.type='button'; c.className='gx-cell'; c.dataset.src=order[i];
       c.style.backgroundImage='url('+order[i]+')'; c.setAttribute('aria-label','Show illustration '+(i+1)+' in the portrait card');
       c.style.left=(F[0]+1)+'px'; c.style.top=(F[1]+1)+'px';
-      c.addEventListener('mouseenter',function(){pick(c);}); c.addEventListener('mouseleave',function(){ if(matchMedia('(hover:hover)').matches) drop(); });
-      c.addEventListener('focus',function(){pick(c);}); c.addEventListener('blur',drop);
-      c.addEventListener('click',function(e){ e.stopPropagation(); if(active===c) drop(); else pick(c); });
+      c.addEventListener('mouseenter',function(){ if(chosen!==c.dataset.src) pick(c.dataset.src); });
+      c.addEventListener('focus',function(){ if(chosen!==c.dataset.src) pick(c.dataset.src); });
+      c.addEventListener('click',function(e){ e.stopPropagation(); if(chosen===c.dataset.src&&!matchMedia('(hover:hover)').matches) unpin(); else pick(c.dataset.src); });
+      if(chosen===c.dataset.src) c.classList.add('on');
       layer.appendChild(c); });
   }
   var t; function soon(){ clearTimeout(t); t=setTimeout(place,600); }
-  new MutationObserver(function(){ if(document.body.classList.contains('on-about')) soon(); else drop(); }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(function(){ if(document.body.classList.contains('on-about')) soon(); }).observe(document.body,{attributes:true,attributeFilter:['class']});
   addEventListener('resize',soon); addEventListener('load',soon); soon();
 })();</script>
 </body>
