@@ -2516,6 +2516,15 @@
   @media (min-width:861px) and (prefers-reduced-motion:reduce){ .navlinks a:hover::after,.navlinks a:focus-visible::after{animation:none;opacity:1;transform:none;} }
 
   /* two views in one document — no cross-file navigation */
+  /* About gets the home page's design canvas: the ruler under the hashtags and the 40px grid behind the whole page.
+     Grid is uniformly quiet (like the home hero's text side) so every text block reads cleanly. */
+  body.on-about .tags{border-bottom:none;}
+  #view-about{position:relative;}
+  #view-about > :not(.about-canvas):not(.design-ruler){position:relative;z-index:1;}
+  .about-canvas{bottom:var(--about-canvas-b,0px);
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.62),rgba(0,0,0,.62) calc(100% - 160px),transparent);
+            mask-image:linear-gradient(to bottom,rgba(0,0,0,.62),rgba(0,0,0,.62) calc(100% - 160px),transparent);}
+  .about-canvas.design-canvas--light{border-bottom:0;} .about-canvas.design-canvas--dark{border-bottom:0;}
   #view-about{display:none;}
   body.on-about #view-home{display:none;}
   body.on-about #view-about{display:block;}
@@ -5100,6 +5109,9 @@
 </div>
 
   <div id="view-about">
+  <div class="design-ruler design-ruler--about" aria-hidden="true"><div class="design-ruler__nums"><span style="left:0px">0</span><span style="left:100px">100</span><span style="left:200px">200</span><span style="left:300px">300</span><span style="left:400px">400</span><span style="left:500px">500</span><span style="left:600px">600</span><span style="left:700px">700</span><span style="left:800px">800</span><span style="left:900px">900</span><span style="left:1000px">1000</span><span style="left:1100px">1100</span><span style="left:1200px">1200</span><span style="left:1300px">1300</span><span style="left:1400px">1400</span><span style="left:1500px">1500</span><span style="left:1600px">1600</span><span style="left:1700px">1700</span><span style="left:1800px">1800</span><span style="left:1900px">1900</span><span style="left:2000px">2000</span><span style="left:2100px">2100</span><span style="left:2200px">2200</span><span style="left:2300px">2300</span><span style="left:2400px">2400</span><span style="left:2500px">2500</span><span style="left:2600px">2600</span><span style="left:2700px">2700</span><span style="left:2800px">2800</span><span style="left:2900px">2900</span><span style="left:3000px">3000</span></div></div>
+  <div class="design-canvas design-canvas--light about-canvas" aria-hidden="true"></div>
+  <div class="design-canvas design-canvas--dark about-canvas" aria-hidden="true"></div>
   <section class="ab2" aria-label="The short version">
     <div class="ab2-media">
       <div class="ab2-photo"><div class="ab2-frame" role="img" aria-label="Saikiran Desai, portrait drawn in design glyphs; hover or tap to reveal the colour illustration">
@@ -12291,6 +12303,19 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting&&e.boundingClientRect.width){ seen=true; if(!G.length) build(); else play(); } });},{threshold:0.25}).observe(frame); } else { seen=true; }
   if(window.ResizeObserver){var rt;new ResizeObserver(function(){clearTimeout(rt);rt=setTimeout(function(){build();buildIllus();},120);}).observe(frame);}
   new MutationObserver(function(){build();buildIllus();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<script>(function(){
+  var v=document.getElementById('view-about'); if(!v) return;
+  var r=v.querySelector('.design-ruler--about'); if(!r) return;
+  var cur=document.createElement('div'); cur.className='design-ruler__cursor'; var tag=document.createElement('span'); tag.className='design-ruler__cursor-tag'; cur.appendChild(tag); r.appendChild(cur);
+  function at(x){ var b=r.getBoundingClientRect(); x=Math.max(0,Math.min(b.width,x-b.left)); cur.style.left=x+'px'; tag.textContent=Math.round(x)+'px'; r.classList.add('is-live'); }
+  var sec=v.querySelector('.ab2');
+  document.addEventListener('mousemove',function(e){ if(!document.body.classList.contains('on-about')||!sec) return;
+    var h=sec.getBoundingClientRect(); if(e.clientY<h.top-24||e.clientY>h.bottom){ r.classList.remove('is-live'); return; } at(e.clientX); });
+  if(matchMedia('(hover:none)').matches){ var c=function(){ var b=r.getBoundingClientRect(); if(b.width) at(b.left+b.width/2); }; c(); addEventListener('resize',c); new MutationObserver(c).observe(document.body,{attributes:true,attributeFilter:['class']}); }
+  function foot(){ var f=v.querySelector('.site-foot'), u=v.querySelector('.uxr'); var el=u&&u.parentNode===v?u:f; if(!el||!el.offsetHeight) return;
+    v.style.setProperty('--about-canvas-b',(v.offsetHeight-el.offsetTop)+'px'); }
+  foot(); addEventListener('resize',foot); addEventListener('load',foot); if(window.ResizeObserver) new ResizeObserver(foot).observe(v);
 })();</script>
 </body>
 </html>
