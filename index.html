@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=General+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IBM+Plex+Mono:wght@400;500&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=General+Sans:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IBM+Plex+Mono:wght@400;500&family=Sacramento&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,301,400,401,500,501,600,601,700,701,900,901&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -32,7 +32,7 @@
     --violet:#5B2A68; --violet-ink:#452064; --lilac:#F1EAF7;
     --accent:var(--violet);
     --pine:#1F6E4F; --ember:#E8482E; --cobalt:#2C4BD4; --teal:#1B8A82; --gold:#D98A1F;
-    --font-display:'Instrument Serif', Georgia, serif; --font-body:'DM Sans', system-ui, sans-serif; --font-mono:'IBM Plex Mono', monospace;
+    --font-display:'Instrument Sans', system-ui, sans-serif; --font-body:'DM Sans', system-ui, sans-serif; --font-mono:'IBM Plex Mono', monospace;
     --font-display-sig:'Fraunces', serif; --font-body-sig:'Satoshi','General Sans',sans-serif;
   }
   :root[data-theme="dark"]{
@@ -50,11 +50,10 @@
   html{scroll-behavior:smooth;}
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
   html,body{margin:0;padding:0;background:var(--paper);}
-  /* typography: Instrument Serif (display) · DM Sans (body, nav, buttons) · IBM Plex Mono (labels).
-     Kept as before: the hero COMPLEXITY / CLARITY headline, logo, footer, and Space Grotesk moments. */
+  /* typography: Instrument Sans 600 (headings) · DM Sans (body, nav, buttons) · IBM Plex Mono (labels).
+     Kept as before: the hero COMPLEXITY / CLARITY headline, logo and Space Grotesk moments. */
   html{font-synthesis-weight:none;}
-  h1.headline,.site-foot{--font-display:var(--font-display-sig);--font-body:var(--font-body-sig);}
-  .site-foot{font-family:var(--font-body);}
+  h1.headline{--font-display:var(--font-display-sig);--font-body:var(--font-body-sig);}
   body{color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden;transition:background .3s ease, color .3s ease;}
 
   .page{position:relative;}
@@ -990,7 +989,7 @@
   .philosophy .pv-d{font-size:14.5px;fill-opacity:.86;}
   .philosophy .pv-k{font-size:18px;}
   .philosophy .pv-center{fill:#F1EAF7;fill-opacity:.92;}   /* Pale Lilac: DECISIONS reads clearly */
-  .philosophy .pv-headline{font-family:var(--font-body);font-weight:700;font-size:clamp(36px,4.2vw,64px);line-height:1.04;letter-spacing:-.03em;word-spacing:.04em;
+  .philosophy .pv-headline{font-family:var(--font-display);font-weight:600;font-size:clamp(36px,4.2vw,64px);line-height:1.04;letter-spacing:-.025em;word-spacing:.02em;
     font-optical-sizing:auto;font-kerning:normal;text-rendering:optimizeLegibility;font-feature-settings:'kern' 1,'liga' 1;
     color:#F8F7F4;margin:0;max-width:none;}
   .philosophy .pv-headline > span:first-child{display:block;}
@@ -4256,6 +4255,10 @@
   #mdThumb{background:#3A6F7F;}    /* Delivery Planning — slate cyan-teal */
   .work-thumb .monitor{box-shadow:0 0 0 1px rgba(255,255,255,.16), 0 12px 28px -16px rgba(0,0,0,.42);}
   .work-card:hover .work-thumb{box-shadow:0 12px 24px -16px rgba(20,20,27,.22);}
+  /* Instrument Sans 600 for hero, section and case study headings (pairs with DM Sans body + IBM Plex Mono metadata) */
+  .value-tagline,.impact .lead,.pv-headline,.philosophy .pv-headline,.phil-headline,.work h2,.lab-title,.foot2-tagline,.work-title,.about-title,.ab2-h1,.video-head h2,.timeline .eyebrow-lbl,.dot-signature-title,.testi-head,.closing h2,.case-h1,.info-modal-title,.case-h2,.habits-title,.book-title,.contact-head,.nda-title,.greet-word{font-weight:600;letter-spacing:-.022em;}
+  .case-h3,.principle h3,.oc h4,.case-card h3,.case-triple h3,.case-pillar h3,.case-compare-h3,.wk-find h3,.si-pathcard h3,.si-path-title,.it-panel h3,.case-more-grid h4,.sp-step h3,.term-popover-title,.byod-node b{font-weight:600;letter-spacing:-.01em;}
+  .philosophy .pv-headline{letter-spacing:-.025em;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js" integrity="sha512-Pe5arL9TnWlLgXT1VY0d50tfo6J9bh0qM7irYJuACQcGz7mbIahBXZmNeav+46mTQBtPY170Vi89KDa4kd4QVg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </head>
@@ -8630,7 +8633,7 @@
 <title>Saiky Desai — Brand Guidelines</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap">
 <style>
 :root {
@@ -8689,9 +8692,9 @@ body{
   letter-spacing:.18em;text-transform:uppercase;color:var(--aubergine)
 }
 h1,h2,h3,p{margin:0}
-h1,h2,.display{font-family:"Instrument Serif",Georgia,serif}
-h1{font-size:clamp(48px,7vw,88px);line-height:.95;font-weight:400;letter-spacing:-.025em}
-h2{font-size:46px;line-height:1;font-weight:400;letter-spacing:-.015em}
+h1,h2,.display{font-family:"Instrument Sans",system-ui,sans-serif}
+h1{font-size:clamp(48px,7vw,88px);line-height:.95;font-weight:600;letter-spacing:-.035em}
+h2{font-size:46px;line-height:1;font-weight:600;letter-spacing:-.025em}
 .philosophy-quote{font-size:clamp(15px,2.5vw,32px);white-space:nowrap}
 @media(max-width:560px){.philosophy-quote{white-space:normal;font-size:clamp(19px,4.6vw,26px);line-height:1.15}}
 
@@ -8705,7 +8708,7 @@ h2{font-size:46px;line-height:1;font-weight:400;letter-spacing:-.015em}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
   overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .dot-signature{text-align:left;padding:0;margin-top:48px;}
-.dot-signature-title{font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+.dot-signature-title{font-family:"Instrument Sans",sans-serif;font-weight:600;
   font-size:clamp(22px,3.6vw,36px);letter-spacing:-.005em;
   text-align:left;margin:0 0 10px;}
 .dot-signature-sub{font-size:14.5px;color:var(--slate);max-width:46ch;
@@ -8826,7 +8829,7 @@ h3{font-size:18px;line-height:1.2}
   border-top:2px solid var(--aubergine);padding-top:26px
 }
 .philosophy-card .kicker{margin-bottom:14px;display:block}
-.philosophy-card .quote{font:400 30px/1.25 "Instrument Serif",Georgia,serif;margin:0 0 18px}
+.philosophy-card .quote{font:500 28px/1.25 "Instrument Sans",sans-serif;letter-spacing:-.015em;margin:0 0 18px}
 .origin{font-size:18px;line-height:1.55}
 .footer{
   position:absolute;left:64px;right:64px;bottom:28px;
@@ -8865,7 +8868,7 @@ h3{font-size:18px;line-height:1.2}
 .type-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;margin-top:38px}
 .type-specimen{border-bottom:1px solid var(--line);padding:20px 0}
 .type-label{font:500 11px "IBM Plex Mono",monospace;color:var(--slate);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
-.fraunces,.instrument{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.fraunces,.instrument{font-family:"Instrument Sans",sans-serif;font-weight:600;letter-spacing:-.02em}
 .satoshi{font-family:"DM Sans",sans-serif}
 .plex{font-family:"IBM Plex Mono",monospace}
 .type-display{font-size:56px;line-height:1}
@@ -8882,7 +8885,7 @@ h3{font-size:18px;line-height:1.2}
 .ws-faces b{font-size:18px;font-weight:600}
 .ws-app{margin-top:48px;padding:32px;border:1px solid var(--line);border-radius:20px;background:var(--card);display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .ws-app-head{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:8px}
-.ws-app-title{font-family:"Instrument Serif",Georgia,serif;font-size:28px;font-weight:400;letter-spacing:-.02em;margin-top:10px}
+.ws-app-title{font-family:"Instrument Sans",sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em;margin-top:10px}
 .ws-app-head p{max-width:32ch;text-align:right}
 .ws-tile{min-width:0;padding:22px 24px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);display:flex;flex-direction:column}
 .ws-tile .type-label{margin-bottom:18px}
@@ -8978,7 +8981,7 @@ h3{font-size:18px;line-height:1.2}
 .orbit-icon svg{display:block;width:100%;height:100%;overflow:visible}
 .orbit-icon .orb{transform-box:view-box;transform-origin:50% 50%;animation:orbitRevolve 9s linear infinite}
 @keyframes orbitRevolve{to{transform:rotate(360deg)}}
-.orbit-title{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(16px,4vw,34px);line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.orbit-title{font-family:"Instrument Sans",sans-serif;font-style:italic;font-weight:600;font-size:clamp(16px,4vw,34px);line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
 .orbit-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:40px;border-top:1px solid var(--line)}
 .orbit-fact{padding-top:20px}
 .orbit-fact p{margin-top:2px;font-size:14px;line-height:1.55;color:var(--ink)}
@@ -9007,7 +9010,7 @@ h3{font-size:18px;line-height:1.2}
 .uxr-copy.is-out{opacity:0;transform:translateY(5px);}
 .uxr-count{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;opacity:.7;}
 .uxr-name{max-width:140px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;}
-.uxr-quote{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:15.5px;line-height:1.24;letter-spacing:-.005em;max-width:148px;}
+.uxr-quote{font-family:"Instrument Sans",sans-serif;font-weight:500;font-size:15.5px;line-height:1.24;letter-spacing:-.005em;max-width:148px;}
 .uxr-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
 @media (max-width:1024px){ .uxr{--uxr-d:180px;} .uxr-quote{font-size:14px;max-width:132px;} }
 @media (max-width:640px){ .uxr{--uxr-d:152px;margin-top:36px;} .uxr-orb{padding:0 14px;} .uxr-copy{gap:5px;}
@@ -9434,24 +9437,24 @@ h3{font-size:18px;line-height:1.2}
   </div>
 
   <h2 style="margin-top:34px">Editorial voice. Product clarity.</h2>
-  <p class="muted" style="margin-top:12px;max-width:700px">Three type families create a deliberate hierarchy: Instrument Serif brings character, DM Sans handles the interface, and IBM Plex Mono provides the technical signal. All web type sizes use even-numbered pixels for a consistent, systematic scale.</p>
+  <p class="muted" style="margin-top:12px;max-width:700px">Three type families create a deliberate hierarchy: Instrument Sans gives headings their voice, DM Sans handles the interface, and IBM Plex Mono provides the technical signal. All web type sizes use even-numbered pixels for a consistent, systematic scale.</p>
 
   <div class="type-grid">
     <div>
       <div class="type-specimen">
         <div class="type-label">01 · Display / Editorial</div>
         <div class="instrument type-display">Complexity<br><span class="gradient-text">into clarity.</span></div>
-        <p class="small muted" style="margin-top:12px">Instrument Serif · Regular + Italic · headlines, section headings, case study titles, statements, pull quotes.</p>
+        <p class="small muted" style="margin-top:12px">Instrument Sans · 600 · hero headings, section headings, case study titles.</p>
       </div>
       <div class="type-specimen">
         <div class="type-label">02 · Interface / Body</div>
         <div class="satoshi" style="font-size:32px;line-height:1.05;font-weight:500;letter-spacing:-.02em">Designing systems people can use.</div>
-        <p class="small muted" style="margin-top:12px">DM Sans · Regular body · Medium navigation · Semibold buttons · cards, UI.</p>
+        <p class="small muted" style="margin-top:12px">DM Sans · 400 body · 500 navigation · 600 buttons · cards, UI.</p>
       </div>
       <div class="type-specimen" style="border-bottom:none">
         <div class="type-label">03 · System / Metadata</div>
         <div class="plex" style="font-size:24px;line-height:1.25">#PRODUCTDESIGN · 10+ YEARS · 04 MARKETS</div>
-        <p class="small muted" style="margin-top:12px">IBM Plex Mono · 400–600 · timeline labels, small annotations, tags, dates, metadata.</p>
+        <p class="small muted" style="margin-top:12px">IBM Plex Mono · 400 · metadata, timeline labels, small annotations, tags, dates.</p>
       </div>
     </div>
 
@@ -9469,8 +9472,8 @@ h3{font-size:18px;line-height:1.2}
   </div>
 
   <div class="ws-faces">
-    <div><b class="instrument">Instrument Serif</b><span class="small muted">Editorial, elegant, quietly literary. Used where the brand needs to feel human and considered, not manufactured.</span></div>
-    <div><b class="satoshi">DM Sans</b><span class="small muted">Clean, geometric, quietly confident. Does the actual work: interface, body copy, buttons — never competes with Instrument Serif for attention.</span></div>
+    <div><b class="instrument">Instrument Sans</b><span class="small muted">Precise, contemporary, quietly confident. Used where the brand needs to feel human and considered, not manufactured.</span></div>
+    <div><b class="satoshi">DM Sans</b><span class="small muted">Clean, geometric, easy to read. Does the actual work: interface, body copy, buttons — never competes with Instrument Sans for attention.</span></div>
     <div><b class="plex">IBM Plex Mono</b><span class="small muted">Precise and systematic. Signals "this is structural, not prose" — metadata, tags, technical detail.</span></div>
   </div>
 
@@ -9516,7 +9519,7 @@ h3{font-size:18px;line-height:1.2}
     <div><b>Logo principle</b> — Stable mark, generous space, no effects or distortion.</div>
   </div>
 
-  <p class="copyright">© 2026 Saiky Desai. All rights reserved. Saiky Desai’s original logo, brand language, written content and original illustrations remain his intellectual property. Third-party typefaces remain subject to their respective licenses; Satoshi is distributed by Fontshare under the ITF Free Font License, while Instrument Serif, DM Sans, Fraunces and IBM Plex are available under the SIL Open Font License family terms. Verify the current license text before redistribution or modification of font software.</p>
+  <p class="copyright">© 2026 Saiky Desai. All rights reserved. Saiky Desai’s original logo, brand language, written content and original illustrations remain his intellectual property. Third-party typefaces remain subject to their respective licenses; Satoshi is distributed by Fontshare under the ITF Free Font License, while Instrument Sans, DM Sans, Fraunces and IBM Plex are available under the SIL Open Font License family terms. Verify the current license text before redistribution or modification of font software.</p>
 
   <div class="footer"><span>SAIKY DESAI · TYPE + DIGITAL SYSTEM</span><span>VERSION 1.0 · 2026</span></div>
 </section>
