@@ -2003,6 +2003,7 @@
   .ab2-photo.is-real .ab2-card2-color{-webkit-mask-image:none;mask-image:none;}
   :root[data-theme="dark"] .ab2-card2-in{box-shadow:0 0 0 1px rgba(248,247,244,.1),0 24px 50px -24px rgba(0,0,0,.8);}
   @media (prefers-reduced-motion:reduce){ .ab2-card2-in{transition:none;transform:none !important;} }
+  @media (max-width:860px){ .ab2-card2{inset:22px 16px;} .ab2-card2-in{height:88%;} .ab2-tags-box{height:calc((100% - 44px) * .88);} }
   /* tags switch to the hero's coloured tags while the card is up */
   .ab2-st > span{transition:opacity .6s ease,translate .7s cubic-bezier(.2,.7,.2,1),background .35s ease,color .35s ease,border-color .35s ease,text-shadow .35s ease;}
   .ab2-photo.is-hover .ab2-st--a > span,.ab2-photo.is-real .ab2-st--a > span{background:var(--tag-primary-bg);color:var(--tag-primary-text);border:1px solid var(--tag-primary-border);text-shadow:none;}
@@ -2014,18 +2015,19 @@
   /* editorial callouts pinned to the portrait */
   .ab2-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:var(--ink);transition:opacity .5s ease;}
 
-  .ab2-tags-box{position:absolute;bottom:0;left:50%;height:100%;aspect-ratio:900/959;transform:translateX(-50%);}
+  /* tags are anchored to the card's box, so they hang off its edges at every size, like the home hero */
+  .ab2-tags-box{position:absolute;top:50%;left:50%;height:min(calc((100% - 2 * clamp(20px,4.5svh,48px)) * .74),620px);aspect-ratio:1400/1981;transform:translate(-50%,-50%);}
   /* black & white sticker tags, same family as the home hero tags */
   .ab2-st{position:absolute;white-space:nowrap;animation:pTagFloat 6s ease-in-out infinite;}
   .ab2-st > span{display:inline-flex;align-items:center;gap:8px;border:2px dotted #17171C;border-radius:999px;transform:rotate(var(--rot,0deg));
     box-shadow:0 10px 24px -14px rgba(23,23,28,.45);opacity:0;translate:0 8px;transition:opacity .6s ease,translate .7s cubic-bezier(.2,.7,.2,1);}
   .ab2-photo.is-formed .ab2-st > span,.ab2-photo:not(.is-live) .ab2-st > span{opacity:1;translate:0 0;}
   .ab2-st--b > span{transition-delay:.15s;} .ab2-st--c > span{transition-delay:.3s;}
-  .ab2-st--a{left:6%;top:16%;--rot:-6deg;animation-duration:4.8s;}
+  .ab2-st--a{left:-9%;top:6%;--rot:-6deg;animation-duration:4.8s;}
   .ab2-st--a > span{font:600 clamp(15px,1.5vw,20px)/1 var(--font-body);letter-spacing:-.01em;padding:12px 20px 13px;color:#F8F7F4;
     background:radial-gradient(circle,#17171C 1.5px,transparent 1.8px) 0 0/3.6px 3.6px,#F8F7F4;text-shadow:0 0 3px #17171C,0 0 6px #17171C,0 0 10px #17171C;}
-  .ab2-st--b{right:4%;top:43%;--rot:3deg;animation-duration:6.2s;animation-delay:-1s;}
-  .ab2-st--c{left:5%;top:71%;--rot:-3deg;animation-duration:5.6s;animation-delay:-2s;}
+  .ab2-st--b{right:-11%;top:24%;--rot:3deg;animation-duration:6.2s;animation-delay:-1s;}
+  .ab2-st--c{left:-10%;top:62%;--rot:-3deg;animation-duration:5.6s;animation-delay:-2s;}
   .ab2-st--b > span,.ab2-st--c > span{font:500 10.5px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;padding:0 15px 0 13px;min-height:38px;box-sizing:border-box;}
   .ab2-st--b > span{background:#F8F7F4;color:#17171C;}
   .ab2-st--b i{font-style:normal;font-family:var(--font-body);font-size:13px;letter-spacing:0;}
@@ -2036,7 +2038,7 @@
     :root[data-theme="dark"] .ab2-st--b > span,:root[data-theme="dark"] .ab2-st--c > span{background:#17171C;color:#F8F7F4;}
   @media (prefers-reduced-motion:reduce){ .ab2-st{animation:none;} }
   @media (max-width:860px){ .ab2-st--b > span,.ab2-st--c > span{font-size:8.5px;letter-spacing:.12em;min-height:28px;padding:0 10px 0 9px;gap:6px;} .ab2-st--c b{font-size:13px;} .ab2-st--b i{font-size:11px;}
-    .ab2-st--a > span{font-size:13px;padding:8px 13px 9px;} .ab2-st--a{left:2%;top:13%;} .ab2-st--b{right:5%;top:50%;} .ab2-st--c{left:0;top:79%;} }
+    .ab2-st--a > span{font-size:13px;padding:8px 13px 9px;} .ab2-st--a{left:-8%;top:5%;} .ab2-st--b{right:-9%;top:26%;} .ab2-st--c{left:-9%;top:64%;} }
   @media (prefers-reduced-motion:reduce){ .ab2-half{transition:opacity .3s linear;transform:none !important;} }
   .ab2-text{display:flex;align-items:center;min-width:0;padding:clamp(24px,4svh,56px) clamp(28px,5vw,96px);}
   .ab2-text-in{width:100%;max-width:620px;}
@@ -12165,6 +12167,11 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   // cursor mask, like the home hero portrait
   var fc=p.querySelector('.ab2-cursor');
   var card=p.querySelector('.ab2-card2-in');
+  // keep the tag frame exactly on the card's (untransformed) box, so tags hang off its edges at every size
+  var tbox=p.querySelector('.ab2-tags-box'), c2=p.querySelector('.ab2-card2');
+  function syncTags(){ if(!card||!tbox||!c2||!card.offsetWidth) return;
+    tbox.style.cssText='left:'+(c2.offsetLeft+card.offsetLeft)+'px;top:'+(c2.offsetTop+card.offsetTop)+'px;width:'+card.offsetWidth+'px;height:'+card.offsetHeight+'px;transform:none;aspect-ratio:auto;'; }
+  syncTags(); window.addEventListener('resize',syncTags); if(window.ResizeObserver) new ResizeObserver(syncTags).observe(frame);
   function cardAt(e){ if(!card) return; var c=card.getBoundingClientRect(); if(!c.width) return;
     var cx=e.clientX-c.left, cy=e.clientY-c.top; card.style.setProperty('--cx',cx+'px'); card.style.setProperty('--cy',cy+'px');
     var px=Math.min(1,Math.max(0,cx/c.width)), py=Math.min(1,Math.max(0,cy/c.height));
