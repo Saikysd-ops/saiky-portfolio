@@ -4302,7 +4302,7 @@
   .work-grid.is-list .work-note{margin:12px 0 0;}
   .work-grid.is-list .wl-shot{display:none;}
   /* floating glass preview */
-  .wl-preview{position:fixed;left:0;top:0;z-index:60;width:clamp(320px,30vw,480px);pointer-events:none;opacity:0;
+  .wl-preview{position:fixed;left:0;top:0;z-index:60;width:clamp(300px,26vw,420px);pointer-events:none;opacity:0;
     transform:translate3d(var(--x,0px),var(--y,0px),0) scale(.9) rotate(var(--r,0deg));transform-origin:50% 50%;
     transition:opacity .3s ease, scale .3s ease;will-change:transform;}
   .wl-preview.is-on{opacity:1;}
@@ -4331,6 +4331,20 @@
     .work-grid.is-list .wl-shot{display:block;grid-area:shot;margin:6px 0 4px;}
     .work-grid.is-list .wl-shot.is-phone{max-width:220px;}
     .work-grid.is-list .wl-shot .wl-glass{box-shadow:0 18px 36px -22px rgba(23,23,28,.4),inset 0 1px 0 rgba(255,255,255,.9);}
+  }
+  /* collapsed rows (desktop with hover): number · bold project name · company · date · large arrow.
+     Description, one-liner, KPIs and note open on hover / keyboard focus. Touch screens keep everything visible. */
+  @media (hover:hover) and (min-width:861px){
+    .work-grid.is-list .work-card{grid-template-areas:"num title co yr arr" ". body . . .";align-items:center;row-gap:0;
+      padding-top:clamp(24px,2.3vw,32px);padding-bottom:clamp(24px,2.3vw,32px);}
+    .work-grid.is-list .wl-num,.work-grid.is-list .work-meta .co,.work-grid.is-list .work-meta .yr{padding-top:0;align-self:center;}
+    .work-grid.is-list .work-meta .yr{font-size:13px;}
+    .work-grid.is-list .work-card h3{font-size:clamp(32px,3.3vw,50px);font-weight:700;letter-spacing:-.028em;line-height:1.04;margin:0;}
+    .work-grid.is-list .wl-arrow{width:34px;height:34px;margin-top:0;align-self:center;opacity:.45;}
+    .work-grid.is-list .work-body{max-height:0;opacity:0;overflow:hidden;margin-top:0;
+      transition:max-height .55s cubic-bezier(.22,1,.36,1),opacity .3s ease,margin-top .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1);}
+    .work-grid.is-list .work-card:hover .work-body,.work-grid.is-list .work-card:focus-visible .work-body,.work-grid.is-list .work-card:focus-within .work-body{
+      max-height:560px;opacity:1;margin-top:18px;transition-delay:0s,.08s,0s,0s;}
   }
   @media (max-width:520px){ .work-grid.is-list .work-stats{gap:14px;} .work-grid.is-list .work-stats .num{font-size:21px;} }
   @media (prefers-reduced-motion:reduce){ .wl-preview{transition:opacity .2s ease;} .work-grid.is-list .work-card h3,.work-grid.is-list .work-body{transition:none;} }
@@ -4783,7 +4797,7 @@
           <div class="flow-strip">Discover <i>→</i> Evaluate <i>→</i> Monitor</div>
         </div>
         </div>
-                <div class="work-meta"><span class="co"><img class="wm-mark" src="assets/images/image-001-7a4c68daa836.png" alt="Walmart"><span>· Enterprise AI</span></span><span class="yr">2025–Now</span></div>
+                <div class="work-meta"><span class="co"><img class="wm-mark" src="assets/images/image-001-7a4c68daa836.png" alt="Walmart"><span>· Enterprise</span></span><span class="yr">2025–Now</span></div>
         <h3>Supplier Matrix</h3>
         <div class="work-body"><p class="desc">Performance, risk, and capability signals lived across fragmented systems. Supplier Matrix unified them into one trusted decision layer for supplier discovery, evaluation, and monitoring.</p>
         <p class="opp">From fragmented supplier signals → to a trusted decision layer.</p>
@@ -4820,7 +4834,7 @@
           <div class="flow-strip">Gap <i>→</i> Diagnose <i>→</i> Act</div>
         </div>
         </div>
-        <div class="work-meta"><span class="co"><img class="wm-mark" src="assets/images/image-001-7a4c68daa836.png" alt="Walmart"><span>· Enterprise AI</span></span><span class="yr">2026–Now</span></div>
+        <div class="work-meta"><span class="co"><img class="wm-mark" src="assets/images/image-001-7a4c68daa836.png" alt="Walmart"><span>· Enterprise</span></span><span class="yr">2026–Now</span></div>
         <h3>Scintilla × Supplier One</h3>
         <div class="work-body"><p class="desc">Turned inventory gaps into explainable recommendations suppliers can act on inside Supplier One.</p>
         <p class="mini-flow">Alert → Insight → Recommendation → Action</p>
@@ -12518,9 +12532,13 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     var pre=new Image(); pre.src=src;
   });
   var tx=0,ty=0,x=0,y=0,vx=0,on=false,raf=0;
-  function place(){ var w=pv.offsetWidth,h=pv.offsetHeight,W=innerWidth,H=innerHeight;
-    var gx=tx+48; if(gx+w>W-24) gx=tx-w-48; gx=Math.max(16,gx);
-    var gy=Math.min(Math.max(16,ty-h/2),H-h-16); return [gx,gy]; }
+  var cur=null;
+  /* keep the preview in the free space right of the opened details and below the title line, so it never covers text */
+  function place(){ var w=pv.offsetWidth,h=pv.offsetHeight,W=innerWidth,H=innerHeight,minX=16,minY=16;
+    if(cur){ var b=cur.querySelector('.work-body').getBoundingClientRect(), t=cur.querySelector('h3').getBoundingClientRect();
+      minX=b.left+Math.min(b.width,640)+40; minY=t.bottom+14; }
+    var gx=Math.max(tx+40,minX); if(gx+w>W-16) gx=W-16-w;
+    var gy=Math.min(Math.max(minY,ty-h/2),H-h-16); return [gx,gy]; }
   function tick(){ var g=place(); var dx=g[0]-x; vx=dx; x+=dx*.16; y+=(g[1]-y)*.16;
     var r=Math.max(-4,Math.min(4,vx*.04));
     pv.style.setProperty('--x',x.toFixed(1)+'px'); pv.style.setProperty('--y',y.toFixed(1)+'px'); pv.style.setProperty('--r',r.toFixed(2)+'deg');
@@ -12529,7 +12547,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   var fine=window.matchMedia('(hover:hover) and (min-width:861px)');
   cards.forEach(function(c){
     c.addEventListener('mouseenter',function(e){ if(!fine.matches||!c.dataset.pv) return;
-      if(pimg.getAttribute('src')!==c.dataset.pv) pimg.src=c.dataset.pv;
+      cur=c; if(pimg.getAttribute('src')!==c.dataset.pv) pimg.src=c.dataset.pv;
       pv.classList.toggle('is-phone',!!c.dataset.phone);
       tx=e.clientX; ty=e.clientY; if(!on){ var g=place(); x=g[0]; y=g[1]; }
       on=true; pv.classList.add('is-on'); start(); });
