@@ -2648,6 +2648,10 @@
   .ev--cur{--ev:#1F6E4F;} .ev--stale{--ev:#C49A45;} .ev--unk,.ev--na{--ev:#66666E;} .ev--res{--ev:#C54879;} .ev--con{--ev:#E46B5D;} .ev--sup{--ev:#7546D8;} .ev--rev{--ev:#A65CCB;}
   :root[data-theme="dark"] .ev--cur{--ev:#6FA878;} :root[data-theme="dark"] .ev--unk,:root[data-theme="dark"] .ev--na{--ev:#A9A9B0;}
   #view-case-byod .case-cardgrid .case-card{min-height:128px;}
+  .byod-stakes{margin:20px 0 0;padding:22px 26px;border-radius:14px;background:var(--paper-raised);border:1px solid var(--line);border-left:3px solid #7546D8;}
+  .byod-stakes .case-tag{margin-bottom:10px;}
+  .byod-stakes p{margin:0;font-size:16px;line-height:1.6;color:var(--ink-soft);max-width:68ch;}
+  .byod-stakes p b{color:var(--ink);font-weight:600;}
   #view-case-byod .case-cardgrid .case-card-copy{margin-top:10px;}
   #view-case-byod .case-cardgrid .case-card-copy b{display:block;margin-bottom:4px;color:var(--ink);font-weight:600;}
   #view-case-byod .case-sec--dark .case-card-copy b{color:#F4F3F1;}
@@ -8246,6 +8250,19 @@
           <div class="case-row"><b>An individual Insights Workspace</b><span>Upload, map, match and review your own data.</span></div>
           <div class="case-row"><b>Discovery → comparison → review</b><span>Views that carry the evidence all the way into the analysis.</span></div>
         </div>
+      </div>
+
+      <h3 class="case-h3" style="margin-top:56px">Why we had to get creative</h3>
+      <p class="case-p">Conversations with sourcing teams surfaced the constraints behind this feature, and why waiting for a perfect data feed wasn't an option.</p>
+      <div class="case-cardgrid case-cardgrid--4">
+        <div class="case-card"><div class="case-card-lbl">01 · No feed yet</div><div class="case-card-copy"><b>Capability data isn't available today.</b> It isn't yet flowing in from the capability team, so Phase 1 is deliberately simplified around the data sourcing managers already hold.</div></div>
+        <div class="case-card"><div class="case-card-lbl">02 · Repeat effort</div><div class="case-card-copy"><b>Assessments mean more forms.</b> Capability assessments come in through Supplier One, so suppliers fill out forms. Why should an existing supplier be assessed all over again?</div></div>
+        <div class="case-card"><div class="case-card-lbl">03 · Stale reports</div><div class="case-card-copy"><b>Local files age quickly.</b> A report on a sourcing manager's machine can be six months old, yet teams still report it to leadership. A newer Supplier One assessment should take precedence.</div></div>
+        <div class="case-card"><div class="case-card-lbl">04 · Bring it together</div><div class="case-card-copy"><b>Data shouldn't stay on a laptop.</b> Extract what teams already have, bring it together in the system, and surface capability data once it has been validated.</div></div>
+      </div>
+      <div class="byod-stakes">
+        <div class="case-tag">Why it matters</div>
+        <p>If a supplier making private-brand items goes bankrupt, those items leave the shelf, and the cost to the company can run into millions of dollars. The team has seen this happen more than once. Analysing supplier capabilities is how that risk gets spotted early. <b>Without this feature, that analysis isn't possible.</b></p>
       </div>
     </section>
 
