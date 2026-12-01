@@ -57,7 +57,8 @@
   body{color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden;transition:background .3s ease, color .3s ease;}
 
   .page{position:relative;}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  :root{--g:clamp(20px,3.2vw,56px);}   /* one page gutter, full viewport width, shared by every section */
+  .wrap{max-width:none;margin:0 auto;padding:0 var(--g);}
   section{padding:70px 0;}
 
   .navbar{position:sticky;top:0;z-index:100;background:var(--paper);
@@ -2048,7 +2049,7 @@
     .ab2-st--a > span{font-size:13px;padding:8px 13px 9px;} .ab2-st--a{left:-8%;top:5%;} .ab2-st--b{right:-9%;top:26%;} .ab2-st--c{left:-9%;top:64%;} }
   @media (prefers-reduced-motion:reduce){ .ab2-half{transition:opacity .3s linear;transform:none !important;} }
   .ab2-text{display:flex;align-items:center;min-width:0;padding:clamp(24px,4svh,56px) clamp(28px,5vw,96px);}
-  @media (min-width:861px){ .ab2-text{padding:clamp(24px,4svh,56px) max(24px, calc((100vw - 1116px) / 2)) clamp(24px,4svh,56px) 0;} .ab2-text-in{max-width:620px;} }
+  @media (min-width:861px){ .ab2-text{padding:clamp(24px,4svh,56px) var(--g) clamp(24px,4svh,56px) 0;} .ab2-text-in{max-width:620px;} }
   .ab2-text-in{width:100%;max-width:620px;}
   .ab2-eyebrow{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
     display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px;margin-bottom:clamp(12px,2svh,22px);}
@@ -2272,7 +2273,7 @@
      some square-ish), so real photos of varying orientation drop in
      naturally later without needing a fixed aspect ratio everywhere. */
   /* rows are derived from the column width so a two-row tile is exactly 9:16: reels show whole */
-  .life-gallery{--life-gap:14px;--life-col:calc((min(100vw, 1180px) - 64px - 3 * var(--life-gap)) / 4);
+  .life-gallery{--life-gap:14px;--life-col:calc((100vw - 2 * var(--g) - 3 * var(--life-gap)) / 4);
     display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;
     grid-auto-rows:calc((var(--life-col) * 16 / 9 - var(--life-gap)) / 2);gap:var(--life-gap);margin-top:36px;}
   .life-tile{position:relative;border:1px solid color-mix(in srgb, var(--ink) 8%, transparent);border-radius:16px;
@@ -2424,7 +2425,7 @@
   /* IN THEIR WORDS — a row of cards that runs off the right edge, swiped or stepped with the arrows below.
      --testi-g lines the heading and first card up with the page's 1180px column. Card width is derived from the
      space to the screen edge, so the next card is always a deliberate half preview (phones: its blank edge only). */
-  .testimonials-sec{--testi-g:max(32px, calc((100vw - 1180px) / 2 + 32px));--testi-gap:20px;
+  .testimonials-sec{--testi-g:var(--g);--testi-gap:20px;
     --testi-w:clamp(296px, calc((100vw - var(--testi-g) - 3 * var(--testi-gap)) / 3.5), 480px);
     position:relative;width:100vw;margin-left:calc(50% - 50vw);padding:96px 0 88px;overflow:hidden;}
   .testimonials-sec::before{content:'';position:absolute;top:0;left:var(--testi-g);right:var(--testi-g);height:1px;background:var(--line);}   /* the section rule stays on the column; only the cards run wide */
@@ -2507,7 +2508,7 @@
     .impact .highlight{font-size:13.5px;}
   }
   @media (max-width:560px){
-    .wrap{padding:0 20px;}
+    .wrap{padding:0 var(--g);}
     .offclock{grid-template-columns:1fr;}
     .about-lede{font-size:22px;}
     .who-statement{font-size:23px;}
@@ -2720,7 +2721,8 @@
   .case-jump-sub.is-active i{width:16px;}
   .case-okrs{scroll-margin-top:96px;}
   @media (min-width:1650px){
-    .case-jumpnav{display:flex;}
+    .case-jumpnav{display:flex;left:var(--g);}
+    .wrap.case:has(.case-jumpnav){padding-left:calc(var(--g) + 250px);}   /* full width, with a clear lane for the section nav */
   }
 
   .case-hero{margin-bottom:80px;scroll-margin-top:88px;}
@@ -3151,7 +3153,7 @@
   /* premium breathing room, scoped to this case study */
   #view-case-onepaw .case-sec{padding:96px 0;}
   #view-case-onepaw .case-hero{margin-bottom:108px;}
-  #view-case-onepaw .case-sec--dark{padding:88px 100vw;}
+  #view-case-onepaw .case-sec--dark{padding:88px 0;}
   #view-case-onepaw .case-sec .case-h3{margin-top:76px;}
   #view-case-onepaw .case-sec .case-h3:first-of-type{margin-top:44px;}
   #view-case-onepaw .case{padding-bottom:128px;}
@@ -3159,7 +3161,7 @@
   @media (max-width:760px){
     #view-case-onepaw .case-sec{padding:60px 0;}
     #view-case-onepaw .case-hero{margin-bottom:60px;}
-    #view-case-onepaw .case-sec--dark{padding:56px 100vw;}
+    #view-case-onepaw .case-sec--dark{padding:56px 0;}
     #view-case-onepaw .case-sec .case-h3{margin-top:52px;}
     #view-case-onepaw .case{padding-bottom:80px;}
     .opw-shot{max-width:280px;margin-top:44px;}
@@ -3594,7 +3596,7 @@
 
   .case-sec--statement{text-align:center;padding:60px 0;}
 
-  .case-sec--dark{background:#14141B;margin:0 -100vw;padding:56px 100vw;border-top:none;}
+  .case-sec--dark{--band:#14141B;background:var(--band);margin:0;padding:56px 0;border-top:none;box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);}   /* full-bleed band without widening the page */
   .case-sec--dark .case-h2{color:#F4F3F1;}
   .case-sec--dark .case-h3{color:#F4F3F1;}
   .case-sec--dark .case-tag{color:#BC80CC;}
@@ -3612,7 +3614,7 @@
   .case-sec--dark .case-bridge{background:#1A1A21;}
   .case-sec--dark .case-bridge-lbl{color:rgba(255,255,255,.45);}
   .case-sec--dark .case-caption{color:rgba(255,255,255,.5);}
-  :root[data-theme="dark"] .case-sec--dark{background:#000;}
+  :root[data-theme="dark"] .case-sec--dark{--band:#000;}
 
   @media (max-width:900px){
     .case-meta{grid-template-columns:repeat(3,1fr);}
@@ -4110,7 +4112,7 @@
     .theme-dot{width:36px;height:36px;}
   }
   @media (max-width:560px){
-    .wrap{padding:0 20px;}
+    .wrap{padding:0 var(--g);}
     h1.headline{font-size:clamp(48px,16.8vw,72px);}   /* COMPLEXITY / CLARITY scale up with the larger hero message */
     .value-line{font-size:15px;}
     .value-tagline{font-size:15px;white-space:normal;}
@@ -8773,7 +8775,7 @@ body{
   -webkit-font-smoothing:antialiased;font-synthesis-weight:none;
 }
 .page{
-  width:min(1180px, calc(100% - 48px));
+  width:calc(100% - 2 * clamp(20px, 3.2vw, 56px));
   min-height:960px;margin:32px auto;padding:56px 64px 92px;
   background:var(--paper);border:1px solid var(--line);
   position:relative;overflow:hidden;
