@@ -4433,6 +4433,16 @@
       font:600 13.5px/1 var(--font-body);color:var(--accent);white-space:nowrap;}
     .wl-go svg{width:14px;height:14px;}
   }
+  /* design-tool resize: the gradient word is selected, dragged larger by its corner handle, then settles back */
+  .dz{position:relative;display:inline-block;}
+  .dz > .gw{display:inline-block;transform-origin:0% 100%;will-change:transform;}
+  .dz-frame{position:absolute;left:-6px;bottom:-3px;border:1.5px solid var(--violet);opacity:0;pointer-events:none;z-index:2;}
+  .dz-h{position:absolute;width:8px;height:8px;background:var(--paper);border:1.5px solid var(--violet);border-radius:1px;}
+  .dz-h--tl{left:-5px;top:-5px;} .dz-h--tr{right:-5px;top:-5px;} .dz-h--bl{left:-5px;bottom:-5px;} .dz-h--br{right:-5px;bottom:-5px;}
+  .dz-size{position:absolute;left:50%;top:100%;margin-top:9px;transform:translateX(-50%);white-space:nowrap;
+    font:600 10px/1 var(--font-mono);letter-spacing:.02em;font-style:normal;color:#fff;background:var(--violet);padding:4px 6px;border-radius:4px;}
+  .dz-cur{position:absolute;right:-20px;top:-24px;width:18px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));}
+  @media (prefers-reduced-motion:reduce){ .dz-frame{display:none;} }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js" integrity="sha512-Pe5arL9TnWlLgXT1VY0d50tfo6J9bh0qM7irYJuACQcGz7mbIahBXZmNeav+46mTQBtPY170Vi89KDa4kd4QVg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </head>
@@ -4858,7 +4868,7 @@
   <section class="work" id="work">
     <div class="eyebrow-lbl">Portfolio</div>
     <div class="work-head">
-      <h2>Selected <span class="case-gradient gw">work</span></h2>
+      <h2>Selected <span class="case-gradient gw" data-resize>work</span></h2>
       <span class="work-all" data-view="work">View all work <svg class="c-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 L9 3 M4.4 3 H9 V7.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
     <p class="sub">Systems designed to make complex enterprise work simpler.</p>
@@ -5200,7 +5210,7 @@
   <div id="view-work">
     <section class="work-hero">
       <div class="eyebrow-lbl">Work</div>
-      <h1 class="work-title">Making complexity<br><em>feel <span class="case-gradient gw">simple.</span></em></h1>
+      <h1 class="work-title">Making complexity<br><em>feel <span class="case-gradient gw" data-resize>simple.</span></em></h1>
       <p class="work-sub">A selection of products, systems and experiments shaped across fintech, AI, enterprise and everyday life.</p>
     </section>
     <section class="work all-work"><div id="workMount"></div></section>
@@ -12660,6 +12670,37 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
       on=true; pv.classList.add('is-on'); start(); });
     c.addEventListener('mousemove',function(e){ tx=e.clientX; ty=e.clientY; start(); });
     c.addEventListener('mouseleave',function(){ on=false; pv.classList.remove('is-on'); });
+  });
+})();
+</script>
+<script>
+/* "work" / "simple." — selected like a layer in a design tool, resized by dragging the top-right handle, then released */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+  [].forEach.call(document.querySelectorAll('.gw[data-resize]'),function(w){
+    var dz=document.createElement('span'); dz.className='dz'; w.parentNode.insertBefore(dz,w); dz.appendChild(w);
+    var f=document.createElement('span'); f.className='dz-frame'; f.setAttribute('aria-hidden','true');
+    f.innerHTML='<i class="dz-h dz-h--tl"></i><i class="dz-h dz-h--tr"></i><i class="dz-h dz-h--bl"></i><i class="dz-h dz-h--br"></i>'+
+      '<svg class="dz-cur" viewBox="0 0 22 26" fill="none"><path d="M1 1 L1 20 L6 16 L9.5 23 L13 21.5 L9.5 14.5 L17 14.5 Z" fill="#7546D8" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>'+
+      '<span class="dz-size"></span>';
+    dz.appendChild(f); var badge=f.querySelector('.dz-size'), playing=false;
+    function set(sc,op){ var W=w.offsetWidth,H=w.offsetHeight,fs=parseFloat(getComputedStyle(w).fontSize);
+      w.style.transform=sc===1?'':'scale('+sc.toFixed(4)+')';
+      f.style.width=(W*sc+12)+'px'; f.style.height=(H*sc*0.86+6)+'px'; f.style.opacity=op;
+      badge.textContent=Math.round(W*sc)+' × '+Math.round(H*sc)+'  ·  '+Math.round(fs*sc)+'px'; }
+    function play(){ if(playing) return; playing=true; var t0=performance.now(), S=window.innerWidth<600?1.16:1.24;
+      (function step(now){ var t=now-t0, sc=1, op=1;
+        if(t<350){ op=t/350; }
+        else if(t<1350){ sc=1+(S-1)*ease((t-350)/1000); }
+        else if(t<1850){ sc=S; }
+        else if(t<2750){ sc=S-(S-1)*ease((t-1850)/900); }
+        else if(t<3150){ op=1-(t-2750)/400; }
+        else { set(1,0); playing=false; return; }
+        set(sc,op); requestAnimationFrame(step); })(t0); }
+    set(1,0);
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&e.intersectionRatio>.6) setTimeout(play,250); }); },{threshold:[.6]}).observe(dz); }
+    dz.addEventListener('mouseenter',play);
   });
 })();
 </script>
