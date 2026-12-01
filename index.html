@@ -4272,7 +4272,11 @@
     grid-template-areas:"num title co yr arr" "num body co yr arr";column-gap:clamp(16px,2.4vw,40px);align-items:start;
     padding:clamp(26px,2.6vw,38px) var(--g);border-radius:0;border-top:1px solid var(--line);
     transition:background-color .35s cubic-bezier(.22,1,.36,1);}
-  body:not(.on-work) .work-grid.is-list .work-card.is-workonly{display:none;}   /* home: first 4 only; Work page: all 6 */
+  body:not(.on-work) .work-grid.is-list .work-card.is-workonly{display:none;}
+  /* headers share the list's full-viewport gutter: left edge lines up with the row numbers, "View all work" with the arrows */
+  #view-home .work:has(.work-grid.is-list) > .eyebrow-lbl,#view-home .work:has(.work-grid.is-list) > .work-head,#view-home .work:has(.work-grid.is-list) > .sub,#view-work .work-hero{
+    width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0;padding-left:clamp(20px,3.2vw,56px);padding-right:clamp(20px,3.2vw,56px);box-sizing:border-box;}
+  #view-work .work-hero .work-sub{border-bottom:0;padding-bottom:0;}   /* home: first 4 only; Work page: all 6 */
   .work-grid.is-list .work-card:last-child,body:not(.on-work) .work-grid.is-list .work-card:nth-last-child(3){border-bottom:1px solid var(--line);}
   .work-grid.is-list .work-card:hover,.work-grid.is-list .work-card:focus-visible{background:color-mix(in srgb, #F1EAF7 70%, transparent);}
   :root[data-theme="dark"] .work-grid.is-list .work-card:hover,:root[data-theme="dark"] .work-grid.is-list .work-card:focus-visible{background:#241E30;}
