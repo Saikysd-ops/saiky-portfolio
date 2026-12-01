@@ -4266,23 +4266,20 @@
   /* ===== WORK LIST — Selected work + Work page as full-viewport editorial rows.
      Number · title + description + KPIs + note · company / discipline · year · arrow.
      Hover tints the row, keeps the accent outline, and a glass-framed screen follows the cursor. */
-  .work-grid.is-list{display:block;width:100vw;margin-left:calc(50% - 50vw);gap:0;counter-reset:wl;}
-  .work-grid.is-list .work-card{--g:clamp(20px,3.2vw,56px);display:grid;
-    grid-template-columns:clamp(44px,6vw,110px) minmax(0,1fr) minmax(170px,auto) clamp(84px,8vw,140px) 28px;
+  .work-grid.is-list{display:block;width:auto;margin-left:-16px;margin-right:-16px;gap:0;counter-reset:wl;}   /* inside the page column; rows bleed 16px so hover tint/outline sit just outside the text, like the old cards */
+  .work-grid.is-list .work-card{--g:16px;display:grid;
+    grid-template-columns:56px minmax(0,1fr) minmax(170px,auto) 96px 24px;
     grid-template-areas:"num title co yr arr" "num body co yr arr";column-gap:clamp(16px,2.4vw,40px);align-items:start;
     padding:clamp(26px,2.6vw,38px) var(--g);border-radius:0;border-top:1px solid var(--line);
     transition:background-color .35s cubic-bezier(.22,1,.36,1);}
-  body:not(.on-work) .work-grid.is-list .work-card.is-workonly{display:none;}
-  /* headers share the list's full-viewport gutter: left edge lines up with the row numbers, "View all work" with the arrows */
-  #view-home .work:has(.work-grid.is-list) > .eyebrow-lbl,#view-home .work:has(.work-grid.is-list) > .work-head,#view-home .work:has(.work-grid.is-list) > .sub,#view-work .work-hero{
-    width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0;padding-left:clamp(20px,3.2vw,56px);padding-right:clamp(20px,3.2vw,56px);box-sizing:border-box;}
-  #view-work .work-hero .work-sub{border-bottom:0;padding-bottom:0;}   /* home: first 4 only; Work page: all 6 */
+  body:not(.on-work) .work-grid.is-list .work-card.is-workonly{display:none;}   /* home: first 4 only; Work page: all 6 */
+  #view-work .work-hero .work-sub{border-bottom:0;padding-bottom:0;}   /* the first row's top rule is the divider */
   .work-grid.is-list .work-card:last-child,body:not(.on-work) .work-grid.is-list .work-card:nth-last-child(3){border-bottom:1px solid var(--line);}
   .work-grid.is-list .work-card:hover,.work-grid.is-list .work-card:focus-visible{background:color-mix(in srgb, #F1EAF7 70%, transparent);}
   :root[data-theme="dark"] .work-grid.is-list .work-card:hover,:root[data-theme="dark"] .work-grid.is-list .work-card:focus-visible{background:#241E30;}
-  .work-grid.is-list .work-card::after{inset:6px 10px;}
-  .work-grid.is-list .work-corner--tl{top:1.5px;left:5.5px;} .work-grid.is-list .work-corner--tr{top:1.5px;right:5.5px;}
-  .work-grid.is-list .work-corner--bl{bottom:1.5px;left:5.5px;} .work-grid.is-list .work-corner--br{bottom:1.5px;right:5.5px;}
+  .work-grid.is-list .work-card::after{inset:0;}
+  .work-grid.is-list .work-corner--tl{top:-4.5px;left:-4.5px;} .work-grid.is-list .work-corner--tr{top:-4.5px;right:-4.5px;}
+  .work-grid.is-list .work-corner--bl{bottom:-4.5px;left:-4.5px;} .work-grid.is-list .work-corner--br{bottom:-4.5px;right:-4.5px;}
   .work:has(.work-grid.is-list) .sub{border-bottom:0;padding-bottom:4px;}
   .work-grid.is-list .work-thumb-wrap{display:none;}
   .work-grid.is-list .wl-num{grid-area:num;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);padding-top:.9em;}
