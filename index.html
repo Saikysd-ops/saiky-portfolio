@@ -4363,6 +4363,69 @@
   }
   @media (max-width:520px){ .work-grid.is-list .work-stats{gap:14px;} .work-grid.is-list .work-stats .num{font-size:21px;} }
   @media (prefers-reduced-motion:reduce){ .wl-preview{transition:opacity .2s ease;} .work-grid.is-list .work-card h3,.work-grid.is-list .work-body{transition:none;} }
+  /* ===== MOBILE PASS (phones only) ===== */
+  .hero-mavatar{display:none;}
+  @media (max-width:760px){
+    /* home hero: small circle portrait with two tags above the message; the large portrait card is dropped */
+    #view-home .hero-right{display:none !important;}
+    #view-home .hero{min-height:0 !important;padding-top:28px !important;padding-bottom:36px !important;}
+    #view-home .hero-left{min-height:0 !important;justify-content:flex-start !important;}
+    #view-home .hero-left > #eyebrowText{margin-top:0 !important;padding-top:0 !important;}
+    #view-home .hero-left > .cta-row{margin-top:30px !important;}
+    #view-home .hero-left > .hero-cred{margin-top:18px !important;}
+    .hero-mavatar{display:inline-flex;position:relative;align-items:center;margin:0 0 26px;height:84px;padding-right:118px;}
+    .hm-ring{position:relative;width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--paper-raised);
+      box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(23,23,28,.35);}
+    .hm-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;}
+    .hm-img--dark{opacity:0;}
+    :root[data-theme="dark"] .hm-img--light{opacity:0;} :root[data-theme="dark"] .hm-img--dark{opacity:1;}
+    .hm-tag{position:absolute;left:74px;white-space:nowrap;border:1px solid;border-radius:999px;animation:pTagFloat 6s ease-in-out infinite;}
+    .hm-tag--hello{top:2px;font:600 13px/1 var(--font-body);padding:7px 12px 8px;transform:rotate(-6deg);
+      background:var(--tag-primary-bg);color:var(--tag-primary-text);border-color:var(--tag-primary-border);}
+    .hm-tag--years{bottom:4px;left:82px;font:500 9.5px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;transform:rotate(-2deg);animation-delay:-2s;
+      background:var(--tag-neutral-bg);color:var(--tag-neutral-text);border-color:var(--tag-neutral-border);}
+    .hm-tag--years b{font:400 15px/1 var(--font-display);letter-spacing:0;text-transform:none;margin-right:3px;}
+    #view-home .value-lead,#view-home .hero-left > .value-lead{font-size:22px !important;line-height:1.32 !important;letter-spacing:-.01em !important;margin-top:22px !important;}
+    /* latest impact: four KPIs as a 2 x 2 grid */
+    #view-home .impact-stats{grid-template-columns:1fr 1fr !important;gap:0 !important;}
+    #view-home .impact-stats .stat,#view-home .impact-stats .stat:first-child{padding:18px 14px 16px 0 !important;border-left:0 !important;border-top:1px solid color-mix(in srgb, var(--line) 80%, transparent) !important;}
+    #view-home .impact-stats .stat:nth-child(even){padding-left:16px !important;border-left:1px solid color-mix(in srgb, var(--line) 80%, transparent) !important;}
+    #view-home .impact-stats .num{font-size:24px !important;line-height:1.1;}
+    #view-home .impact-stats .lbl{font-size:12.5px;line-height:1.4;}
+    #view-home .impact-stats .okr-panel .okr-def,#view-home .impact-stats .okr-panel .okr-cap{font-size:12.5px;}
+    /* about: two CTAs side by side */
+    .ab2-cta{display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important;}
+    .ab2-cta .btn{width:100%;justify-content:center !important;gap:8px;padding:15px 10px !important;font-size:14.5px !important;white-space:nowrap;}
+    .ab2-h1{font-size:28px !important;line-height:1.14 !important;}
+    .ab2-sub{font-size:15.5px !important;line-height:1.6 !important;}
+    .ab2-bio{font-size:14px !important;line-height:1.65 !important;}
+    .ab2-media{aspect-ratio:1/1 !important;}
+  }
+  /* work list on touch / narrow screens: no screen images; title, subtitle, logo, type + date,
+     then "View details" opens the description and KPIs; "View case study" goes to the case */
+  .work-grid.is-list .wl-actions{display:none;}
+  @media (hover:none), (max-width:860px){
+    .work-grid.is-list .work-card{grid-template-areas:"num meta" "title title" "sub sub" "logo logo" "body body" "act act" !important;row-gap:10px !important;padding-top:28px !important;padding-bottom:28px !important;}
+    .work-grid.is-list .wl-shot{display:none !important;}
+    .work-grid.is-list .work-card h3{font-size:26px !important;line-height:1.12;}
+    .work-grid.is-list .work-card .opp.wl-sub{font-size:15px;}
+    .work-grid.is-list .wl-logo{margin-top:4px !important;}
+    .work-grid.is-list .work-body{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1),opacity .3s ease,margin .4s ease;margin:0;}
+    .work-grid.is-list .work-card.is-open .work-body{max-height:900px;opacity:1;margin-top:8px;}
+    .work-grid.is-list .work-card .desc{font-size:15px;}
+    .work-grid.is-list .work-stats{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important;}
+    .work-grid.is-list .work-stats .num{font-size:clamp(17px,5vw,21px) !important;line-height:1.15;overflow-wrap:anywhere;}
+    .work-grid.is-list .work-stats .lbl{font-size:11px;line-height:1.35;}
+    .work-grid.is-list .wl-actions{grid-area:act;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;}
+    .wl-more{display:inline-flex;align-items:center;gap:9px;padding:6px 0;background:none;border:0;cursor:pointer;
+      font:500 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);}
+    .wl-more i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+      font-style:normal;font-size:14px;line-height:1;transition:transform .3s ease;}
+    .work-card.is-open .wl-more i{transform:rotate(45deg);}
+    .wl-go{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1.5px solid var(--accent);
+      font:600 13.5px/1 var(--font-body);color:var(--accent);white-space:nowrap;}
+    .wl-go svg{width:14px;height:14px;}
+  }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js" integrity="sha512-Pe5arL9TnWlLgXT1VY0d50tfo6J9bh0qM7irYJuACQcGz7mbIahBXZmNeav+46mTQBtPY170Vi89KDa4kd4QVg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </head>
@@ -4596,6 +4659,11 @@
     <div class="design-canvas design-canvas--light" aria-hidden="true"></div>
     <div class="design-canvas design-canvas--dark" aria-hidden="true"></div>
     <div class="hero-left">
+      <div class="hero-mavatar" aria-hidden="true">
+        <span class="hm-ring"><img class="hm-img hm-img--light" src="assets/images/image-001-913a25f86ea9.jpg" alt="" loading="eager"><img class="hm-img hm-img--dark" src="assets/images/image-002-d195dc1ee442.jpg" alt="" loading="lazy"></span>
+        <span class="hm-tag hm-tag--hello">Hello!</span>
+        <span class="hm-tag hm-tag--years"><b>10+</b> years</span>
+      </div>
       <div class="eyebrow" id="eyebrowText">I DESIGN <span class="eyebrow-word" id="eyebrowWord"><span class="ew-live">THROUGH</span></span></div>
       <h1 class="headline"><span class="word-stage" id="wordStage"><span class="word" data-word="COMPLEXITY" id="wComplexity">COMPLEXITY<span class="dot"></span></span><span class="word" data-word="CLARITY" id="wClarity">CLARITY<span class="dot"></span></span></span><div class="mask-cursor" id="maskCursor"><div class="mc-blink"><div class="grad"></div></div></div><svg class="mask-eye" id="maskEye" viewBox="0 0 160 80" aria-hidden="true"><defs><clipPath id="meClip"><path class="me-shape" d="M6 40C34 6 126 6 154 40C126 74 34 74 6 40Z"/></clipPath></defs><path class="me-fill me-shape" d="M6 40C34 6 126 6 154 40C126 74 34 74 6 40Z"/><g clip-path="url(#meClip)"><circle class="me-iris" cx="80" cy="40" r="25"/><circle class="me-pupil" id="maskPupil" cx="80" cy="40" r="8"/></g><path class="me-lid me-shape" d="M6 40C34 6 126 6 154 40C126 74 34 74 6 40Z"/></svg></h1>
       <div class="role"><b>Senior Product Designer</b> · Enterprise AI · Decision Systems</div>
@@ -12556,6 +12624,11 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     mt.appendChild(ty); if(yr) mt.appendChild(yr);
     (opp||h3).parentNode.insertBefore(lg,(opp||h3).nextSibling); c.appendChild(mt);
     h3.parentNode.insertBefore(frame(src,!base&&ph),lg.nextSibling);
+    var act=document.createElement('div'); act.className='wl-actions';
+    act.innerHTML='<button type="button" class="wl-more" aria-expanded="false">View details <i aria-hidden="true">+</i></button><span class="wl-go">View case study <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    c.appendChild(act);
+    act.querySelector('.wl-more').addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation();
+      var open=c.classList.toggle('is-open'); this.setAttribute('aria-expanded',open?'true':'false'); this.firstChild.nodeValue=open?'Hide details ':'View details '; });
     var pre=new Image(); pre.src=src;
   });
   var tx=0,ty=0,x=0,y=0,vx=0,on=false,raf=0;
