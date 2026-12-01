@@ -4263,6 +4263,75 @@
   .value-tagline,.impact .lead,.pv-headline,.philosophy .pv-headline,.phil-headline,.work h2,.lab-title,.foot2-tagline,.work-title,.about-title,.ab2-h1,.video-head h2,.timeline .eyebrow-lbl,.dot-signature-title,.testi-head,.closing h2,.case-h1,.info-modal-title,.case-h2,.habits-title,.book-title,.contact-head,.nda-title,.greet-word{font-weight:600;letter-spacing:-.022em;}
   .case-h3,.principle h3,.oc h4,.case-card h3,.case-triple h3,.case-pillar h3,.case-compare-h3,.wk-find h3,.si-pathcard h3,.si-path-title,.it-panel h3,.case-more-grid h4,.sp-step h3,.term-popover-title,.byod-node b{font-weight:600;letter-spacing:-.01em;}
   .philosophy .pv-headline{letter-spacing:-.025em;}
+  /* ===== WORK LIST — Selected work + Work page as full-viewport editorial rows.
+     Number · title + description + KPIs + note · company / discipline · year · arrow.
+     Hover tints the row, keeps the accent outline, and a glass-framed screen follows the cursor. */
+  .work-grid.is-list{display:block;width:100vw;margin-left:calc(50% - 50vw);gap:0;counter-reset:wl;}
+  .work-grid.is-list .work-card{--g:clamp(20px,3.2vw,56px);display:grid;
+    grid-template-columns:clamp(44px,6vw,110px) minmax(0,1fr) minmax(170px,auto) clamp(84px,8vw,140px) 28px;
+    grid-template-areas:"num title co yr arr" "num body co yr arr";column-gap:clamp(16px,2.4vw,40px);align-items:start;
+    padding:clamp(26px,2.6vw,38px) var(--g);border-radius:0;border-top:1px solid var(--line);
+    transition:background-color .35s cubic-bezier(.22,1,.36,1);}
+  .work-grid.is-list .work-card:last-child{border-bottom:1px solid var(--line);}
+  .work-grid.is-list .work-card:hover,.work-grid.is-list .work-card:focus-visible{background:color-mix(in srgb, #F1EAF7 70%, transparent);}
+  :root[data-theme="dark"] .work-grid.is-list .work-card:hover,:root[data-theme="dark"] .work-grid.is-list .work-card:focus-visible{background:#241E30;}
+  .work-grid.is-list .work-card::after{inset:6px 10px;}
+  .work-grid.is-list .work-corner--tl{top:1.5px;left:5.5px;} .work-grid.is-list .work-corner--tr{top:1.5px;right:5.5px;}
+  .work-grid.is-list .work-corner--bl{bottom:1.5px;left:5.5px;} .work-grid.is-list .work-corner--br{bottom:1.5px;right:5.5px;}
+  .work:has(.work-grid.is-list) .sub{border-bottom:0;padding-bottom:4px;}
+  .work-grid.is-list .work-thumb-wrap{display:none;}
+  .work-grid.is-list .wl-num{grid-area:num;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--ink-soft);padding-top:.9em;}
+  .work-grid.is-list .work-meta{display:contents;}
+  .work-grid.is-list .work-meta .co{grid-area:co;justify-self:end;align-self:start;padding-top:.75em;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);gap:8px;}
+  .work-grid.is-list .work-meta .yr{grid-area:yr;justify-self:end;padding-top:.85em;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--ink-soft);}
+  .work-grid.is-list .work-meta .co img,.work-grid.is-list .work-meta .co svg{height:16px;}
+  .work-grid.is-list .wl-arrow{grid-area:arr;justify-self:end;width:22px;height:22px;margin-top:.55em;color:var(--ink);opacity:.35;transition:opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1);}
+  .work-grid.is-list .work-card:hover .wl-arrow{opacity:1;transform:translate(2px,-2px);}
+  .work-grid.is-list .work-card h3{grid-area:title;font-family:var(--font-display);font-size:clamp(28px,2.7vw,42px);font-weight:600;letter-spacing:-.022em;line-height:1.08;margin:0 0 12px;
+    transition:transform .45s cubic-bezier(.22,1,.36,1);}
+  .work-grid.is-list .work-body{grid-area:body;max-width:620px;transition:transform .45s cubic-bezier(.22,1,.36,1);}
+  .work-grid.is-list .work-card:hover h3,.work-grid.is-list .work-card:hover .work-body{transform:translateX(10px);}
+  .work-grid.is-list .work-card .desc{font-size:16px;line-height:1.55;color:var(--ink-soft);}
+  .work-grid.is-list .work-card .opp{margin:14px 0 0;font-size:14.5px;}
+  .work-grid.is-list .mini-flow{margin:12px 0 0;}
+  .work-grid.is-list .work-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);max-width:560px;}
+  .work-grid.is-list .work-stats .num{font-size:24px;}
+  .work-grid.is-list .work-stats .lbl{min-height:0;}
+  .work-grid.is-list .work-note{margin:12px 0 0;}
+  .work-grid.is-list .wl-shot{display:none;}
+  /* floating glass preview */
+  .wl-preview{position:fixed;left:0;top:0;z-index:60;width:clamp(320px,30vw,480px);pointer-events:none;opacity:0;
+    transform:translate3d(var(--x,0px),var(--y,0px),0) scale(.9) rotate(var(--r,0deg));transform-origin:50% 50%;
+    transition:opacity .3s ease, scale .3s ease;will-change:transform;}
+  .wl-preview.is-on{opacity:1;}
+  .wl-preview.is-phone{width:clamp(180px,15vw,230px);}
+  .wl-glass{position:relative;padding:7px;border-radius:18px;
+    background:linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+    -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 34px 70px -24px rgba(23,23,28,.42),0 10px 24px -14px rgba(23,23,28,.25),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(23,23,28,.04);}
+  :root[data-theme="dark"] .wl-glass{background:linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05));border-color:rgba(255,255,255,.18);
+    box-shadow:0 34px 70px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.22);}
+  .wl-bar{display:flex;gap:6px;align-items:center;height:20px;padding:0 6px 6px;}
+  .wl-bar i{width:8px;height:8px;border-radius:50%;background:#E46B5D;} .wl-bar i:nth-child(2){background:#C49A45;} .wl-bar i:nth-child(3){background:#2F7D5A;}
+  .wl-screen{border-radius:11px;overflow:hidden;background:#fff;line-height:0;max-height:62vh;}
+  .wl-screen img{width:100%;height:auto;display:block;}
+  .wl-preview.is-phone .wl-glass{border-radius:34px;padding:8px;} .wl-preview.is-phone .wl-bar{display:none;}
+  .wl-preview.is-phone .wl-screen{border-radius:27px;}
+  @media (hover:none), (max-width:860px){
+    .wl-preview{display:none;}
+    .work-grid.is-list .work-card{grid-template-columns:auto 1fr auto;grid-template-areas:"num co yr" "title title title" "shot shot shot" "body body body";row-gap:12px;column-gap:14px;}
+    .work-grid.is-list .wl-num,.work-grid.is-list .work-meta .co,.work-grid.is-list .work-meta .yr{padding-top:0;align-self:center;}
+    .work-grid.is-list .work-meta .co{justify-self:start;}
+    .work-grid.is-list .wl-arrow{display:none;}
+    .work-grid.is-list .work-card h3{margin:6px 0 0;}
+    .work-grid.is-list .work-card:hover h3,.work-grid.is-list .work-card:hover .work-body{transform:none;}
+    .work-grid.is-list .wl-shot{display:block;grid-area:shot;margin:6px 0 4px;}
+    .work-grid.is-list .wl-shot.is-phone{max-width:220px;}
+    .work-grid.is-list .wl-shot .wl-glass{box-shadow:0 18px 36px -22px rgba(23,23,28,.4),inset 0 1px 0 rgba(255,255,255,.9);}
+  }
+  @media (max-width:520px){ .work-grid.is-list .work-stats{gap:14px;} .work-grid.is-list .work-stats .num{font-size:21px;} }
+  @media (prefers-reduced-motion:reduce){ .wl-preview{transition:opacity .2s ease;} .work-grid.is-list .work-card h3,.work-grid.is-list .work-body{transition:none;} }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js" integrity="sha512-Pe5arL9TnWlLgXT1VY0d50tfo6J9bh0qM7irYJuACQcGz7mbIahBXZmNeav+46mTQBtPY170Vi89KDa4kd4QVg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </head>
@@ -4688,7 +4757,7 @@
     </div>
     <p class="sub">Systems designed to make complex enterprise work simpler.</p>
 
-    <div class="work-grid">
+    <div class="work-grid is-list">
       <a class="work-card" role="link" tabindex="0" data-view="case-supplier">
         <span class="work-corner work-corner--tl" aria-hidden="true"></span><span class="work-corner work-corner--tr" aria-hidden="true"></span><span class="work-corner work-corner--bl" aria-hidden="true"></span><span class="work-corner work-corner--br" aria-hidden="true"></span>
         <div class="work-thumb-wrap">
@@ -12425,5 +12494,47 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   new MutationObserver(function(){ if(document.body.classList.contains('on-about')) soon(); }).observe(document.body,{attributes:true,attributeFilter:['class']});
   addEventListener('resize',soon); addEventListener('load',soon); soon();
 })();</script>
+<script>
+/* Work list: number + arrow per row, and one glass-framed preview that follows the cursor */
+(function(){
+  var grid=document.querySelector('.work-grid.is-list'); if(!grid) return;
+  var cards=[].slice.call(grid.querySelectorAll('.work-card'));
+  var pv=document.createElement('div'); pv.className='wl-preview'; pv.setAttribute('aria-hidden','true');
+  pv.innerHTML='<div class="wl-glass"><div class="wl-bar"><i></i><i></i><i></i></div><div class="wl-screen"><img alt="" decoding="async"></div></div>';
+  document.body.appendChild(pv); var pimg=pv.querySelector('img');
+  function frame(src,phone){ var f=document.createElement('figure'); f.className='wl-shot'+(phone?' is-phone':''); f.setAttribute('aria-hidden','true');
+    f.innerHTML='<div class="wl-glass"><div class="wl-bar"><i></i><i></i><i></i></div><div class="wl-screen"><img alt="" loading="lazy" decoding="async"></div></div>';
+    f.querySelector('img').src=src; if(phone){ f.querySelector('.wl-bar').remove(); f.querySelector('.wl-screen').style.borderRadius='27px'; f.querySelector('.wl-glass').style.borderRadius='34px'; } return f; }
+  cards.forEach(function(c,i){
+    var n=document.createElement('span'); n.className='wl-num'; n.textContent=(i<9?'0':'')+(i+1); n.setAttribute('aria-hidden','true'); c.insertBefore(n,c.firstChild);
+    var a=document.createElementNS('http://www.w3.org/2000/svg','svg'); a.setAttribute('viewBox','0 0 24 24'); a.setAttribute('class','wl-arrow'); a.setAttribute('aria-hidden','true');
+    a.innerHTML='<path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'; c.appendChild(a);
+    var base=c.querySelector('.shot-base'), ph=c.querySelector('.ph-a');
+    var src=base?base.getAttribute('src'):(ph?ph.getAttribute('src'):null); if(!src) return;
+    c.dataset.pv=src; if(!base&&ph) c.dataset.phone='1';
+    var h3=c.querySelector('h3'); h3.parentNode.insertBefore(frame(src,!base&&ph),h3.nextSibling);
+    var pre=new Image(); pre.src=src;
+  });
+  var tx=0,ty=0,x=0,y=0,vx=0,on=false,raf=0;
+  function place(){ var w=pv.offsetWidth,h=pv.offsetHeight,W=innerWidth,H=innerHeight;
+    var gx=tx+48; if(gx+w>W-24) gx=tx-w-48; gx=Math.max(16,gx);
+    var gy=Math.min(Math.max(16,ty-h/2),H-h-16); return [gx,gy]; }
+  function tick(){ var g=place(); var dx=g[0]-x; vx=dx; x+=dx*.16; y+=(g[1]-y)*.16;
+    var r=Math.max(-4,Math.min(4,vx*.04));
+    pv.style.setProperty('--x',x.toFixed(1)+'px'); pv.style.setProperty('--y',y.toFixed(1)+'px'); pv.style.setProperty('--r',r.toFixed(2)+'deg');
+    if(on||Math.abs(dx)>.5) raf=requestAnimationFrame(tick); else raf=0; }
+  function start(){ if(!raf) raf=requestAnimationFrame(tick); }
+  var fine=window.matchMedia('(hover:hover) and (min-width:861px)');
+  cards.forEach(function(c){
+    c.addEventListener('mouseenter',function(e){ if(!fine.matches||!c.dataset.pv) return;
+      if(pimg.getAttribute('src')!==c.dataset.pv) pimg.src=c.dataset.pv;
+      pv.classList.toggle('is-phone',!!c.dataset.phone);
+      tx=e.clientX; ty=e.clientY; if(!on){ var g=place(); x=g[0]; y=g[1]; }
+      on=true; pv.classList.add('is-on'); start(); });
+    c.addEventListener('mousemove',function(e){ tx=e.clientX; ty=e.clientY; start(); });
+    c.addEventListener('mouseleave',function(){ on=false; pv.classList.remove('is-on'); });
+  });
+})();
+</script>
 </body>
 </html>
