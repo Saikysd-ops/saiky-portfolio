@@ -4301,6 +4301,10 @@
   .work-grid.is-list .work-stats .lbl{min-height:0;}
   .work-grid.is-list .work-note{margin:12px 0 0;}
   .work-grid.is-list .wl-shot{display:none;}
+  .work-grid.is-list .work-card .opp.wl-sub{grid-area:sub;margin:12px 0 0;padding-left:0;min-height:0;max-width:620px;font-size:16.5px;font-weight:500;line-height:1.45;
+    color:var(--ink-soft);transition:transform .45s cubic-bezier(.22,1,.36,1),color .3s ease;}
+  .work-grid.is-list .work-card .opp.wl-sub::before{display:none;}
+  .work-grid.is-list .work-card:hover .opp.wl-sub{transform:translateX(10px);color:var(--ink);}
   /* floating glass preview */
   .wl-preview{position:fixed;left:0;top:0;z-index:60;width:clamp(300px,26vw,420px);pointer-events:none;opacity:0;
     transform:translate3d(var(--x,0px),var(--y,0px),0) scale(.9) rotate(var(--r,0deg));transform-origin:50% 50%;
@@ -4322,12 +4326,13 @@
   .wl-preview.is-phone .wl-screen{border-radius:27px;}
   @media (hover:none), (max-width:860px){
     .wl-preview{display:none;}
-    .work-grid.is-list .work-card{grid-template-columns:auto 1fr auto;grid-template-areas:"num co yr" "title title title" "shot shot shot" "body body body";row-gap:12px;column-gap:14px;}
+    .work-grid.is-list .work-card{grid-template-columns:auto 1fr auto;grid-template-areas:"num co yr" "title title title" "sub sub sub" "shot shot shot" "body body body";row-gap:12px;column-gap:14px;}
     .work-grid.is-list .wl-num,.work-grid.is-list .work-meta .co,.work-grid.is-list .work-meta .yr{padding-top:0;align-self:center;}
     .work-grid.is-list .work-meta .co{justify-self:start;}
     .work-grid.is-list .wl-arrow{display:none;}
     .work-grid.is-list .work-card h3{margin:6px 0 0;}
-    .work-grid.is-list .work-card:hover h3,.work-grid.is-list .work-card:hover .work-body{transform:none;}
+    .work-grid.is-list .work-card:hover h3,.work-grid.is-list .work-card:hover .work-body,.work-grid.is-list .work-card:hover .opp.wl-sub{transform:none;}
+    .work-grid.is-list .work-card .opp.wl-sub{margin-top:0;}
     .work-grid.is-list .wl-shot{display:block;grid-area:shot;margin:6px 0 4px;}
     .work-grid.is-list .wl-shot.is-phone{max-width:220px;}
     .work-grid.is-list .wl-shot .wl-glass{box-shadow:0 18px 36px -22px rgba(23,23,28,.4),inset 0 1px 0 rgba(255,255,255,.9);}
@@ -4335,12 +4340,13 @@
   /* collapsed rows (desktop with hover): number · bold project name · company · date · large arrow.
      Description, one-liner, KPIs and note open on hover / keyboard focus. Touch screens keep everything visible. */
   @media (hover:hover) and (min-width:861px){
-    .work-grid.is-list .work-card{grid-template-areas:"num title co yr arr" ". body . . .";align-items:center;row-gap:0;
-      padding-top:clamp(24px,2.3vw,32px);padding-bottom:clamp(24px,2.3vw,32px);}
+    .work-grid.is-list .work-card{grid-template-areas:"num title co yr arr" ". sub . . ." ". body . . .";align-items:center;row-gap:0;
+      padding-top:clamp(34px,3vw,46px);padding-bottom:clamp(34px,3vw,46px);}
     .work-grid.is-list .wl-num,.work-grid.is-list .work-meta .co,.work-grid.is-list .work-meta .yr{padding-top:0;align-self:center;}
     .work-grid.is-list .work-meta .yr{font-size:13px;}
     .work-grid.is-list .work-card h3{font-size:clamp(32px,3.3vw,50px);font-weight:700;letter-spacing:-.028em;line-height:1.04;margin:0;}
     .work-grid.is-list .wl-arrow{width:34px;height:34px;margin-top:0;align-self:center;opacity:.45;}
+    .work-grid.is-list .work-body .desc{margin-top:0;}
     .work-grid.is-list .work-body{max-height:0;opacity:0;overflow:hidden;margin-top:0;
       transition:max-height .55s cubic-bezier(.22,1,.36,1),opacity .3s ease,margin-top .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1);}
     .work-grid.is-list .work-card:hover .work-body,.work-grid.is-list .work-card:focus-visible .work-body,.work-grid.is-list .work-card:focus-within .work-body{
@@ -12528,7 +12534,8 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     var base=c.querySelector('.shot-base'), ph=c.querySelector('.ph-a');
     var src=base?base.getAttribute('src'):(ph?ph.getAttribute('src'):null); if(!src) return;
     c.dataset.pv=src; if(!base&&ph) c.dataset.phone='1';
-    var h3=c.querySelector('h3'); h3.parentNode.insertBefore(frame(src,!base&&ph),h3.nextSibling);
+    var h3=c.querySelector('h3'), opp=c.querySelector('.work-body .opp'); if(opp){ opp.classList.add('wl-sub'); h3.parentNode.insertBefore(opp,h3.nextSibling); }
+    h3.parentNode.insertBefore(frame(src,!base&&ph),(opp||h3).nextSibling);
     var pre=new Image(); pre.src=src;
   });
   var tx=0,ty=0,x=0,y=0,vx=0,on=false,raf=0;
