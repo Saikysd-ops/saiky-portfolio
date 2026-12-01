@@ -4268,8 +4268,8 @@
      Hover tints the row, keeps the accent outline, and a glass-framed screen follows the cursor. */
   .work-grid.is-list{display:block;width:auto;margin-left:-16px;margin-right:-16px;gap:0;counter-reset:wl;}   /* inside the page column; rows bleed 16px so hover tint/outline sit just outside the text, like the old cards */
   .work-grid.is-list .work-card{--g:16px;display:grid;
-    grid-template-columns:56px minmax(0,1fr) minmax(170px,auto) 96px 24px;
-    grid-template-areas:"num title co yr arr" "num body co yr arr";column-gap:clamp(16px,2.4vw,40px);align-items:start;
+    grid-template-columns:56px minmax(0,1fr) minmax(150px,auto) 34px;
+    grid-template-areas:"num title meta arr" ". sub meta ." ". logo . ." ". body . .";column-gap:clamp(16px,2.4vw,40px);align-items:start;
     padding:clamp(26px,2.6vw,38px) var(--g);border-radius:0;border-top:1px solid var(--line);
     transition:background-color .35s cubic-bezier(.22,1,.36,1);}
   body:not(.on-work) .work-grid.is-list .work-card.is-workonly{display:none;}   /* home: first 4 only; Work page: all 6 */
@@ -4301,6 +4301,13 @@
   .work-grid.is-list .work-stats .lbl{min-height:0;}
   .work-grid.is-list .work-note{margin:12px 0 0;}
   .work-grid.is-list .wl-shot{display:none;}
+  .work-grid.is-list .wl-logo{grid-area:logo;display:flex;align-items:center;gap:8px;margin-top:18px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+    transition:transform .45s cubic-bezier(.22,1,.36,1);}
+  .work-grid.is-list .wl-logo img,.work-grid.is-list .wl-logo svg{height:18px;width:auto;flex-shrink:0;}
+  .work-grid.is-list .work-card:hover .wl-logo{transform:translateX(10px);}
+  .work-grid.is-list .wl-meta{grid-area:meta;justify-self:end;align-self:start;display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right;padding-top:.6em;}
+  .work-grid.is-list .wl-type{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);}
+  .work-grid.is-list .wl-meta .yr{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.12em;color:var(--ink-soft);}
   .work-grid.is-list .work-card .opp.wl-sub{grid-area:sub;margin:12px 0 0;padding-left:0;min-height:0;max-width:620px;font-size:16.5px;font-weight:500;line-height:1.45;
     color:var(--ink-soft);transition:transform .45s cubic-bezier(.22,1,.36,1),color .3s ease;}
   .work-grid.is-list .work-card .opp.wl-sub::before{display:none;}
@@ -4326,9 +4333,12 @@
   .wl-preview.is-phone .wl-screen{border-radius:27px;}
   @media (hover:none), (max-width:860px){
     .wl-preview{display:none;}
-    .work-grid.is-list .work-card{grid-template-columns:auto 1fr auto;grid-template-areas:"num co yr" "title title title" "sub sub sub" "shot shot shot" "body body body";row-gap:12px;column-gap:14px;}
+    .work-grid.is-list .work-card{grid-template-columns:auto 1fr;grid-template-areas:"num meta" "title title" "sub sub" "logo logo" "shot shot" "body body";row-gap:12px;column-gap:14px;}
     .work-grid.is-list .wl-num,.work-grid.is-list .work-meta .co,.work-grid.is-list .work-meta .yr{padding-top:0;align-self:center;}
     .work-grid.is-list .work-meta .co{justify-self:start;}
+    .work-grid.is-list .wl-meta{flex-direction:row;align-items:center;gap:14px;padding-top:0;align-self:center;}
+    .work-grid.is-list .wl-logo{margin-top:0;}
+    .work-grid.is-list .work-card:hover .wl-logo{transform:none;}
     .work-grid.is-list .wl-arrow{display:none;}
     .work-grid.is-list .work-card h3{margin:6px 0 0;}
     .work-grid.is-list .work-card:hover h3,.work-grid.is-list .work-card:hover .work-body,.work-grid.is-list .work-card:hover .opp.wl-sub{transform:none;}
@@ -4340,10 +4350,9 @@
   /* collapsed rows (desktop with hover): number · bold project name · company · date · large arrow.
      Description, one-liner, KPIs and note open on hover / keyboard focus. Touch screens keep everything visible. */
   @media (hover:hover) and (min-width:861px){
-    .work-grid.is-list .work-card{grid-template-areas:"num title co yr arr" ". sub . . ." ". body . . .";align-items:center;row-gap:0;
+    .work-grid.is-list .work-card{grid-template-areas:"num title meta arr" ". sub meta ." ". logo . ." ". body . .";align-items:center;row-gap:0;
       padding-top:clamp(34px,3vw,46px);padding-bottom:clamp(34px,3vw,46px);}
-    .work-grid.is-list .wl-num,.work-grid.is-list .work-meta .co,.work-grid.is-list .work-meta .yr{padding-top:0;align-self:center;}
-    .work-grid.is-list .work-meta .yr{font-size:13px;}
+    .work-grid.is-list .wl-num{padding-top:0;align-self:center;}
     .work-grid.is-list .work-card h3{font-size:clamp(32px,3.3vw,50px);font-weight:700;letter-spacing:-.028em;line-height:1.04;margin:0;}
     .work-grid.is-list .wl-arrow{width:34px;height:34px;margin-top:0;align-self:center;opacity:.45;}
     .work-grid.is-list .work-body .desc{margin-top:0;}
@@ -12535,7 +12544,18 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     var src=base?base.getAttribute('src'):(ph?ph.getAttribute('src'):null); if(!src) return;
     c.dataset.pv=src; if(!base&&ph) c.dataset.phone='1';
     var h3=c.querySelector('h3'), opp=c.querySelector('.work-body .opp'); if(opp){ opp.classList.add('wl-sub'); h3.parentNode.insertBefore(opp,h3.nextSibling); }
-    h3.parentNode.insertBefore(frame(src,!base&&ph),(opp||h3).nextSibling);
+    /* company logo under the subtitle; project type + date stacked at the row end */
+    var co=c.querySelector('.work-meta .co'), yr=c.querySelector('.work-meta .yr');
+    var lg=document.createElement('div'), mt=document.createElement('div'); lg.className='wl-logo'; mt.className='wl-meta';
+    var ty=document.createElement('span'); ty.className='wl-type';
+    if(co){ var lbl=co.querySelector(':scope > span'), txt=lbl?lbl.textContent:''; if(lbl) lbl.remove();
+      var parts=txt.split('·').map(function(x){return x.trim();}), type=parts.pop(), mark=parts.filter(Boolean).join(' · ');
+      while(co.firstChild) lg.appendChild(co.firstChild);
+      if(mark){ var w=document.createElement('span'); w.textContent=mark; lg.appendChild(w); }
+      ty.textContent=type; co.remove(); }
+    mt.appendChild(ty); if(yr) mt.appendChild(yr);
+    (opp||h3).parentNode.insertBefore(lg,(opp||h3).nextSibling); c.appendChild(mt);
+    h3.parentNode.insertBefore(frame(src,!base&&ph),lg.nextSibling);
     var pre=new Image(); pre.src=src;
   });
   var tx=0,ty=0,x=0,y=0,vx=0,on=false,raf=0;
