@@ -4441,6 +4441,9 @@
   .dz-h--tl{left:-5px;top:-5px;} .dz-h--tr{right:-5px;top:-5px;} .dz-h--bl{left:-5px;bottom:-5px;} .dz-h--br{right:-5px;bottom:-5px;}
   .dz-size{position:absolute;left:50%;top:100%;margin-top:9px;transform:translateX(-50%);white-space:nowrap;
     font:600 10px/1 var(--font-mono);letter-spacing:.02em;font-style:normal;color:#fff;background:var(--violet);padding:4px 6px;border-radius:4px;}
+  .dz-caret{display:none;position:absolute;right:-6px;bottom:8%;width:2px;height:78%;background:var(--violet);animation:dzBlink .9s steps(1) infinite;}
+  .dz.is-typing .dz-caret{display:block;}
+  @keyframes dzBlink{50%{opacity:0;}}
   .dz-cur{position:absolute;right:-20px;top:-24px;width:18px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));}
   @media (prefers-reduced-motion:reduce){ .dz-frame{display:none;} }
 </style>
@@ -12689,7 +12692,14 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
       w.style.transform=sc===1?'':'scale('+sc.toFixed(4)+')';
       f.style.width=(W*sc+12)+'px'; f.style.height=(H*sc*0.86+6)+'px'; f.style.opacity=op;
       badge.textContent=Math.round(W*sc)+' × '+Math.round(H*sc)+'  ·  '+Math.round(fs*sc)+'px'; }
-    function play(){ if(playing) return; playing=true; var t0=performance.now(), S=window.innerWidth<600?1.16:1.24;
+    var word=w.textContent, caret=document.createElement('span'); caret.className='dz-caret'; caret.setAttribute('aria-hidden','true'); dz.appendChild(caret);
+    dz.setAttribute('aria-label',word);
+    /* 1 · type the word letter by letter with a caret, 2 · resize it, 3 · settle back */
+    function play(){ if(playing) return; playing=true; var i=0; w.textContent=''; dz.classList.add('is-typing');
+      (function tick(){ i++; w.textContent=word.slice(0,i);
+        if(i<word.length) setTimeout(tick,120+Math.random()*60);
+        else setTimeout(function(){ dz.classList.remove('is-typing'); resize(); },420); })(); }
+    function resize(){ var t0=performance.now(), S=window.innerWidth<600?1.16:1.24;
       (function step(now){ var t=now-t0, sc=1, op=1;
         if(t<350){ op=t/350; }
         else if(t<1350){ sc=1+(S-1)*ease((t-350)/1000); }
@@ -12699,7 +12709,12 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
         else { set(1,0); playing=false; return; }
         set(sc,op); requestAnimationFrame(step); })(t0); }
     set(1,0);
-    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&e.intersectionRatio>.6) setTimeout(play,250); }); },{threshold:[.6]}).observe(dz); }
+    /* runs on its own: when the heading comes into view, then again every 9 s while it stays visible */
+    var vis=false, loop=0;
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){
+      vis=e.isIntersecting&&e.intersectionRatio>.6; clearInterval(loop);
+      if(vis){ setTimeout(play,250); loop=setInterval(function(){ if(vis&&!document.hidden) play(); },9000); } }); },{threshold:[0,.6]}).observe(dz); }
+    else play();
     dz.addEventListener('mouseenter',play);
   });
 })();
