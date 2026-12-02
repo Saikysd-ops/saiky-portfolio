@@ -4669,6 +4669,7 @@
       <a href="https://dribbble.com/saikysd" target="_blank" rel="noopener">Dribbble <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="https://www.instagram.com/saiky__desai/" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
+    <div><a class="fnav-mail" href="mailto:saikirandesai7@gmail.com">saikirandesai7@gmail.com <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </aside>
 <div class="navbar" id="navbar">
@@ -12777,7 +12778,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     transform:scale(0);transition:transform .5s cubic-bezier(.34,1.4,.64,1), background-color .35s ease, color .35s ease;}
   .fnav-btn.is-on,.fnav-btn.is-open{transform:scale(1);}
   .fnav-btn.is-light{--fb-bg:#F8F7F4;--fb-ink:#17171C;}
-  .fnav-btn.is-open{--fb-bg:#5B2A68;--fb-ink:#F8F7F4;box-shadow:none;}
+  .fnav-btn.is-open{--fb-bg:#F8F7F4;--fb-ink:#17171C;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);}
   @media (hover:hover){ .fnav-btn.is-on:hover{transform:scale(1.07);} }
   .fnav-btn:focus-visible{outline:3px solid #A65CCB;outline-offset:4px;}
   .fnav-lines{position:relative;width:30px;height:12px;}
@@ -12793,9 +12794,9 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   .fnav-panel{position:fixed;top:0;right:0;bottom:0;z-index:310;width:min(620px,100vw);
     --ink:#F8F7F4;--ink-soft:#A6A3AD;--line:rgba(248,247,244,.14);--paper:#17171C;--paper-raised:#17171C;--accent:#BC80CC;
     background:#17171C;color:var(--ink);box-shadow:inset 1px 0 0 rgba(248,247,244,.08);display:flex;flex-direction:column;padding:150px clamp(28px,6vw,96px) 52px;overflow-y:auto;
-    clip-path:circle(0px at var(--fx,90%) var(--fy,64px));visibility:hidden;
+    clip-path:circle(0% at 100% 50%);visibility:hidden;
     transition:clip-path .8s cubic-bezier(.76,0,.24,1), visibility 0s linear .8s;}
-  .fnav-open .fnav-panel{clip-path:circle(var(--fr,1600px) at var(--fx,90%) var(--fy,64px));visibility:visible;transition:clip-path .8s cubic-bezier(.76,0,.24,1), visibility 0s;}
+  .fnav-open .fnav-panel{clip-path:circle(105% at 100% 50%);visibility:visible;transition:clip-path .8s cubic-bezier(.76,0,.24,1), visibility 0s;}
   .fnav-lbl{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
   .fnav-rule{height:1px;background:var(--line);margin:18px 0 34px;}
   .fnav-links{display:flex;flex-direction:column;gap:2px;}
@@ -12813,7 +12814,12 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   .fnav-open .fnav-foot{opacity:1;transform:none;transition-delay:.5s;}
   .fnav-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:40px;}
   .fnav-panel .theme-dot{height:40px;}
-  .fnav-socials{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:16px;}
+  .fnav-socials{display:flex;flex-wrap:nowrap;gap:clamp(14px,2.4vw,30px);margin-top:16px;}
+  .fnav-socials a{white-space:nowrap;}
+  .fnav-mail{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-family:var(--font-body);font-size:clamp(18px,1.8vw,22px);font-weight:500;color:var(--ink);text-decoration:none;
+    padding-bottom:4px;border-bottom:1px solid var(--line);transition:border-color .25s ease;}
+  .fnav-mail svg{width:14px;height:14px;opacity:.55;transition:transform .25s ease, opacity .2s ease;}
+  @media (hover:hover){ .fnav-mail:hover{border-color:var(--ink);} .fnav-mail:hover svg{opacity:1;transform:translate(2px,-2px);} }
   .fnav-socials a{font-family:var(--font-body);font-size:17px;font-weight:500;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
   .fnav-socials a svg{width:12px;height:12px;opacity:.5;transition:opacity .2s ease, transform .25s ease;}
   @media (hover:hover){ .fnav-socials a:hover svg{opacity:1;transform:translate(2px,-2px);} .fnav-socials a:hover{color:#BC80CC;} }
@@ -12822,7 +12828,10 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     .fnav-btn{top:14px;right:14px;width:62px;height:62px;}
     .fnav-lines{width:24px;height:10px;} .fnav-lines i:nth-child(2){top:8.4px;}
     .fnav-btn.is-open .fnav-lines i:nth-child(1),.fnav-btn.is-open .fnav-lines i:nth-child(2){top:4.2px;}
-    .fnav-panel{padding:112px 28px 36px 52px;}
+    .fnav-panel{padding:112px 24px 36px 52px;}
+    .fnav-panel{padding-left:44px;}
+    .fnav-socials{gap:12px;} .fnav-socials a{font-size:13.5px;gap:4px;} .fnav-socials a svg{width:9px;height:9px;}
+    .fnav-mail{font-size:17px;}
     .fnav-links a::before{left:-26px;width:10px;height:10px;margin-top:-5px;}
   }
   @media (prefers-reduced-motion:reduce){
@@ -12861,9 +12870,10 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     [].forEach.call(panel.querySelectorAll('.fnav-links a'),function(a){ a.classList.toggle('is-current',a.getAttribute('data-k')===k); }); }
   function origin(){ var r=btn.getBoundingClientRect(), p=panel.getBoundingClientRect();
     var x=r.left+r.width/2-p.left, y=r.top+r.height/2, w=p.width, h=window.innerHeight;
+    x=w; y=h/2;   /* circle grows in from the right edge (vertical centre) and shrinks back into it on close */
     panel.style.setProperty('--fx',x+'px'); panel.style.setProperty('--fy',y+'px');
-    panel.style.setProperty('--fr',Math.ceil(Math.hypot(Math.max(x,w-x),Math.max(y,h-y)))+'px'); }
-  function setOpen(v){ if(v===open) return; open=v; if(v){ current(); origin(); }
+    panel.style.setProperty('--fr',Math.ceil(Math.hypot(w,h/2))+'px'); }
+  function setOpen(v){ if(v===open) return; open=v; if(v){ current(); }
     document.documentElement.classList.toggle('fnav-open',v); document.documentElement.classList.toggle('fnav-lock',v);
     btn.classList.toggle('is-open',v); btn.setAttribute('aria-expanded',v); btn.setAttribute('aria-label',v?'Close menu':'Open menu');
     panel.setAttribute('aria-hidden',!v); if(!v) req(); else btn.classList.add('is-on'); }
