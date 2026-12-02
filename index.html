@@ -5222,7 +5222,7 @@
   <div id="view-work">
     <section class="work-hero">
       <div class="eyebrow-lbl">Work</div>
-      <h1 class="work-title">Making complexity<br><em>feel <span class="case-gradient gw" data-resize>simple.</span></em></h1>
+      <h1 class="work-title">Making complexity<br><em>feel <span class="case-gradient gw" data-resize="type">simple.</span></em></h1>
       <p class="work-sub">A selection of products, systems and experiments shaped across fintech, AI, enterprise and everyday life.</p>
     </section>
     <section class="work all-work"><div id="workMount"></div></section>
@@ -12701,6 +12701,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
   [].forEach.call(document.querySelectorAll('.gw[data-resize]'),function(w){
+    var typeOnly=w.getAttribute('data-resize')==='type';   /* "simple." on the Work page: typed in once, no resize */
     var dz=document.createElement('span'); dz.className='dz'; w.parentNode.insertBefore(dz,w); dz.appendChild(w);
     var f=document.createElement('span'); f.className='dz-frame'; f.setAttribute('aria-hidden','true');
     f.innerHTML='<i class="dz-h dz-h--tl"></i><i class="dz-h dz-h--tr"></i><i class="dz-h dz-h--bl"></i><i class="dz-h dz-h--br"></i>'+
@@ -12717,7 +12718,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     function play(){ if(playing) return; playing=true; var i=0; w.textContent=''; dz.classList.add('is-typing');
       (function tick(){ i++; w.textContent=word.slice(0,i);
         if(i<word.length) setTimeout(tick,120+Math.random()*60);
-        else setTimeout(function(){ dz.classList.remove('is-typing'); resize(); },420); })(); }
+        else setTimeout(function(){ dz.classList.remove('is-typing'); if(typeOnly) playing=false; else resize(); },typeOnly?900:420); })(); }
     function resize(){ var t0=performance.now(), S=window.innerWidth<600?1.16:1.24;
       (function step(now){ var t=now-t0, sc=1, op=1;
         if(t<350){ op=t/350; }
@@ -12732,9 +12733,10 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     var vis=false, loop=0;
     if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){
       vis=e.isIntersecting&&e.intersectionRatio>.6; clearInterval(loop);
+      if(vis&&typeOnly){ if(!dz._typed){ dz._typed=1; setTimeout(play,250); } return; }
       if(vis){ setTimeout(play,250); loop=setInterval(function(){ if(vis&&!document.hidden) play(); },9000); } }); },{threshold:[0,.6]}).observe(dz); }
     else play();
-    dz.addEventListener('mouseenter',play);
+    if(!typeOnly) dz.addEventListener('mouseenter',play);
   });
 })();
 </script>
