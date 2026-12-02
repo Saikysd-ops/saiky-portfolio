@@ -93,21 +93,14 @@
     :root[data-theme="dark"] .theme-dot:hover .sunmoon{transform:rotate(-12deg);}
   }
 
-  /* sun ⇄ moon: two whole shapes crossfade + spin — no SVG mask or animated
-     geometry attributes (those silently fail on some mobile Safari builds,
-     leaving a plain filled disc) */
-  .sunmoon{width:20px;height:20px;overflow:visible;
+  /* abstract half-and-half disc: paper half + ink half; spins 180° on toggle */
+  .sunmoon{width:22px;height:22px;overflow:visible;
     transition:transform .6s cubic-bezier(.34,1.56,.64,1);}
-  .sunmoon .sm-sun, .sunmoon .sm-moon{
-    transform-box:fill-box;transform-origin:center;
-    transition:opacity .3s ease, transform .5s cubic-bezier(.34,1.56,.64,1);}
-  .sunmoon .sm-rays line{transition:stroke-width .4s ease;}
-  /* light = sun */
-  .sunmoon .sm-sun{opacity:1;transform:none;}
-  .sunmoon .sm-moon{opacity:0;transform:rotate(-60deg) scale(.4);}
-  /* dark = moon */
-  :root[data-theme="dark"] .sunmoon .sm-sun{opacity:0;transform:rotate(60deg) scale(.4);}
-  :root[data-theme="dark"] .sunmoon .sm-moon{opacity:1;transform:none;}
+  .halfmoon .hm-disc{transform-box:fill-box;transform-origin:center;
+    transition:transform .7s cubic-bezier(.65,0,.35,1);}
+  .halfmoon .hm-light{fill:#F8F7F4;}
+  .halfmoon .hm-dark{fill:#17171C;}
+  :root[data-theme="dark"] .halfmoon .hm-disc{transform:rotate(180deg);}
   @media (prefers-reduced-motion:reduce){
     .sunmoon, .sunmoon *{transition:none;}
   }
@@ -4649,21 +4642,12 @@
       <div class="nav-right">
         <span class="nav-clock" id="navClock" title="Bengaluru, India">BLR <b>--:--</b></span>
         <button class="theme-dot" id="themeToggle" aria-label="Toggle dark mode">
-          <svg class="sunmoon" viewBox="0 0 24 24" aria-hidden="true">
-            <g class="sm-sun">
-              <circle cx="12" cy="12" r="5.2" fill="currentColor"/>
-              <g class="sm-rays" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-                <line x1="12" y1="1.6"  x2="12" y2="3.6"/>
-                <line x1="12" y1="20.4" x2="12" y2="22.4"/>
-                <line x1="1.6"  y1="12" x2="3.6"  y2="12"/>
-                <line x1="20.4" y1="12" x2="22.4" y2="12"/>
-                <line x1="4.6"  y1="4.6"  x2="6.0"  y2="6.0"/>
-                <line x1="18.0" y1="18.0" x2="19.4" y2="19.4"/>
-                <line x1="4.6"  y1="19.4" x2="6.0"  y2="18.0"/>
-                <line x1="18.0" y1="6.0"  x2="19.4" y2="4.6"/>
-              </g>
+          <svg class="sunmoon halfmoon" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="hm-disc">
+              <path class="hm-light" d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/>
+              <path class="hm-dark" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/>
+              <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
             </g>
-            <path class="sm-moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" fill="currentColor"/>
           </svg>
         </button>
         <button class="say-hi" data-book>Let's talk <span class="cta-arrow">→</span></button>
