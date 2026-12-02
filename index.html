@@ -4669,7 +4669,7 @@
       <a href="https://dribbble.com/saikysd" target="_blank" rel="noopener">Dribbble <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="https://www.instagram.com/saiky__desai/" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <div><a class="fnav-mail" href="mailto:saikirandesai7@gmail.com">saikirandesai7@gmail.com <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <div><button class="fnav-mail" type="button" data-copy="saikirandesai7@gmail.com" aria-label="Copy email address saikirandesai7@gmail.com">saikirandesai7@gmail.com <span class="fnav-mail-tag" aria-live="polite"><span class="fm-copy">Copy</span><span class="fm-done">Copied</span></span></button></div>
   </div>
 </aside>
 <div class="navbar" id="navbar">
@@ -12816,10 +12816,16 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   .fnav-panel .theme-dot{height:40px;}
   .fnav-socials{display:flex;flex-wrap:nowrap;gap:clamp(14px,2.4vw,30px);margin-top:16px;}
   .fnav-socials a{white-space:nowrap;}
-  .fnav-mail{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-family:var(--font-body);font-size:clamp(18px,1.8vw,22px);font-weight:500;color:var(--ink);text-decoration:none;
-    padding-bottom:4px;border-bottom:1px solid var(--line);transition:border-color .25s ease;}
-  .fnav-mail svg{width:14px;height:14px;opacity:.55;transition:transform .25s ease, opacity .2s ease;}
-  @media (hover:hover){ .fnav-mail:hover{border-color:var(--ink);} .fnav-mail:hover svg{opacity:1;transform:translate(2px,-2px);} }
+  .fnav-mail{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font-family:var(--font-body);font-size:clamp(18px,1.8vw,22px);font-weight:500;color:var(--ink);
+    background:none;border:0;border-bottom:1px solid var(--line);padding:0 0 4px;cursor:pointer;transition:border-color .25s ease;}
+  .fnav-mail-tag{display:inline-grid;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1;
+    padding:5px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);transition:color .25s ease, border-color .25s ease, background .25s ease;}
+  .fnav-mail-tag > span{grid-area:1/1;transition:opacity .25s ease, transform .3s cubic-bezier(.22,1,.36,1);}
+  .fnav-mail-tag .fm-done{opacity:0;transform:translateY(5px);}
+  .fnav-mail.is-copied .fnav-mail-tag{color:#17171C;background:#F8F7F4;border-color:#F8F7F4;}
+  .fnav-mail.is-copied .fm-copy{opacity:0;transform:translateY(-5px);}
+  .fnav-mail.is-copied .fm-done{opacity:1;transform:none;}
+  @media (hover:hover){ .fnav-mail:hover{border-color:var(--ink);} .fnav-mail:hover .fnav-mail-tag{color:var(--ink);border-color:var(--ink);} }
   .fnav-socials a{font-family:var(--font-body);font-size:17px;font-weight:500;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
   .fnav-socials a svg{width:12px;height:12px;opacity:.5;transition:opacity .2s ease, transform .25s ease;}
   @media (hover:hover){ .fnav-socials a:hover svg{opacity:1;transform:translate(2px,-2px);} .fnav-socials a:hover{color:#BC80CC;} }
@@ -12880,6 +12886,13 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   btn.addEventListener('click',function(){ setOpen(!open); });
   scrim.addEventListener('click',function(){ setOpen(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open){ setOpen(false); btn.focus(); } });
+  var mail=panel.querySelector('.fnav-mail'), mt=0;
+  if(mail) mail.addEventListener('click',function(e){ e.stopPropagation(); var v=mail.getAttribute('data-copy');
+    function done(){ mail.classList.add('is-copied'); clearTimeout(mt); mt=setTimeout(function(){ mail.classList.remove('is-copied'); },1800); }
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done,function(){ fallback(); });
+    else fallback();
+    function fallback(){ var t=document.createElement('textarea'); t.value=v; t.setAttribute('readonly',''); t.style.cssText='position:fixed;opacity:0;top:0';
+      document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); }catch(_){} document.body.removeChild(t); done(); } });
   panel.querySelector('.fnav-theme').addEventListener('click',function(e){ e.stopPropagation(); var t=document.getElementById('themeToggle'); t&&t.click(); });
   panel.addEventListener('click',function(e){ if(e.target.closest('.fnav-theme')) return; if(e.target.closest('a,[data-book]')) setTimeout(function(){ setOpen(false); },60); });
   req();
