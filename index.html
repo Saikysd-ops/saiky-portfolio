@@ -4268,8 +4268,12 @@
   body:not(.on-work) .work-grid.is-list .work-card.is-workonly{display:none;}   /* home: first 4 only; Work page: all 6 */
   #view-work .work-hero .work-sub{border-bottom:0;padding-bottom:0;}   /* the first row's top rule is the divider */
   .work-grid.is-list .work-card:last-child,body:not(.on-work) .work-grid.is-list .work-card:nth-last-child(3){border-bottom:1px solid var(--line);}
-  .work-grid.is-list .work-card:hover,.work-grid.is-list .work-card:focus-visible{background:color-mix(in srgb, #F1EAF7 70%, transparent);}
-  :root[data-theme="dark"] .work-grid.is-list .work-card:hover,:root[data-theme="dark"] .work-grid.is-list .work-card:focus-visible{background:#241E30;}
+  /* hover: brand ink (#17171C) row with paper text — desktop pointers only */
+  @media (hover:hover) and (min-width:861px){
+    .work-grid.is-list .work-card:hover,.work-grid.is-list .work-card:focus-visible{background:#17171C;
+      --ink:#F8F7F4;--ink-soft:#A6A3AD;--ink-3:#85828D;--line:rgba(248,247,244,.14);--accent:#BC80CC;color:var(--ink);}
+    :root[data-theme="dark"] .work-grid.is-list .work-card:hover,:root[data-theme="dark"] .work-grid.is-list .work-card:focus-visible{box-shadow:inset 0 0 0 1px rgba(248,247,244,.1);}
+  }
   .work-grid.is-list .work-card::after{inset:0;}
   .work-grid.is-list .work-corner--tl{top:-4.5px;left:-4.5px;} .work-grid.is-list .work-corner--tr{top:-4.5px;right:-4.5px;}
   .work-grid.is-list .work-corner--bl{bottom:-4.5px;left:-4.5px;} .work-grid.is-list .work-corner--br{bottom:-4.5px;right:-4.5px;}
