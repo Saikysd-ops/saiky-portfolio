@@ -4448,19 +4448,19 @@
   .dz-cur{position:absolute;right:-20px;top:-24px;width:18px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));}
   @media (prefers-reduced-motion:reduce){ .dz-frame{display:none;} }
   /* footer wordmark: a happy smiley sticker in brand Gold takes the place of the full stop */
-  .fwm-dot.fwm-dot--smile{width:.5em;height:.5em;margin-left:.06em;background:transparent !important;border-radius:0;animation:none !important;}
-  .fwm-smile{position:absolute;inset:0;visibility:visible;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D9B566 0%,#C49A45 55%,#A9822F 100%);
-    box-shadow:0 0 0 .012em #F8F7F4,0 0 0 .016em rgba(23,23,28,.18),0 .03em .07em rgba(0,0,0,.28);transform:rotate(-10deg);
+  .fwm-dot.fwm-dot--smile{width:.3em;height:.3em;margin-left:.07em;background:transparent !important;border-radius:0;animation:none !important;}
+  .fwm-smile{position:absolute;inset:0;visibility:visible;border-radius:50%;background:#E46B5D;
+    box-shadow:0 0 0 .016em #F8F7F4,0 .025em .06em rgba(0,0,0,.35);transform:rotate(-10deg);
     animation:fwmSmile 5s ease-in-out infinite;overflow:hidden;}
-  .fwm-smile-grain{position:absolute;inset:0;border-radius:50%;opacity:.38;mix-blend-mode:multiply;pointer-events:none;
+  .fwm-smile-grain{position:absolute;inset:0;border-radius:50%;opacity:.16;mix-blend-mode:multiply;pointer-events:none;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0 0.11 0 0 0 1.4 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:120px 120px;}
-  .fwm-smile svg{position:absolute;inset:8%;width:84%;height:84%;overflow:visible;}
-  .fwm-smile .fs-p{transform-box:fill-box;transform-origin:center;animation:fwmLook 6s ease-in-out infinite;}
+  .fwm-smile svg{position:absolute;inset:2%;width:96%;height:96%;overflow:visible;}
+  .fwm-smile .fs-e{transform-box:fill-box;transform-origin:center;animation:fwmBlink 4.5s ease-in-out infinite;}
   .foot-wordmark:hover .fwm-smile{animation-duration:1.6s;}
   @keyframes fwmSmile{0%,100%{transform:rotate(-10deg) translateY(0);}50%{transform:rotate(-4deg) translateY(-3%);}}
-  @keyframes fwmLook{0%,40%,100%{transform:translate(0,0);}50%,70%{transform:translate(-55%,-8%);}}
+  @keyframes fwmBlink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.12);}}
   .fwm-reveal .fwm-smile{display:none;}
-  @media (prefers-reduced-motion:reduce){ .fwm-smile,.fwm-smile .fs-p{animation:none;} }
+  @media (prefers-reduced-motion:reduce){ .fwm-smile,.fwm-smile .fs-e{animation:none;} }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js" integrity="sha512-Pe5arL9TnWlLgXT1VY0d50tfo6J9bh0qM7irYJuACQcGz7mbIahBXZmNeav+46mTQBtPY170Vi89KDa4kd4QVg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </head>
@@ -5220,7 +5220,7 @@
         <div class="foot2-bar">
           <span class="foot2-copy">© 2026 Saiky Desai<span class="foot2-sep"></span>Built in Bengaluru 🇮🇳</span>
         </div>
-        <div class="foot-wordmark" aria-hidden="true"><span class="fwm-text">Saiky Desai<span class="fwm-dot fwm-dot--smile"><span class="fwm-smile"><span class="fwm-smile-grain"></span><svg viewBox="14 14 72 72" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M27 29q8-8 17-2" stroke="#17171C" stroke-width="3.6"/><path d="M57 25q9-6 17 2" stroke="#17171C" stroke-width="3.6"/><ellipse cx="37" cy="45" rx="9.5" ry="12.5" fill="#F8F7F4" stroke="#17171C" stroke-width="3.2"/><ellipse cx="63" cy="43" rx="9.5" ry="12.5" fill="#F8F7F4" stroke="#17171C" stroke-width="3.2"/><ellipse class="fs-p" cx="41.5" cy="47.5" rx="5" ry="7" fill="#17171C"/><ellipse class="fs-p" cx="67.5" cy="45.5" rx="5" ry="7" fill="#17171C"/><circle cx="43.4" cy="44.6" r="1.7" fill="#F8F7F4"/><circle cx="69.4" cy="42.6" r="1.7" fill="#F8F7F4"/><path d="M35 64q15 15 31 0" stroke="#17171C" stroke-width="3.8"/><path d="M66 64q3.5-1 4.5-4.5" stroke="#17171C" stroke-width="3"/><path d="M35 64q-3.2-.6-4.2-3.6" stroke="#17171C" stroke-width="3"/><circle cx="27" cy="60" r="4.2" fill="#E46B5D" opacity=".35" stroke="none"/><circle cx="74" cy="58" r="4.2" fill="#E46B5D" opacity=".35" stroke="none"/></svg></span></span></span></div>
+        <div class="foot-wordmark" aria-hidden="true"><span class="fwm-text">Saiky Desai<span class="fwm-dot fwm-dot--smile"><span class="fwm-smile"><span class="fwm-smile-grain"></span><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse class="fs-e" cx="35" cy="36" rx="8" ry="12.5" fill="#17171C"/><ellipse class="fs-e" cx="65" cy="36" rx="8" ry="12.5" fill="#17171C"/><circle cx="37.5" cy="31" r="2.6" fill="#F8F7F4"/><circle cx="67.5" cy="31" r="2.6" fill="#F8F7F4"/><path d="M19 54Q50 96 81 54Q50 66 19 54Z" fill="#17171C"/><path d="M37 75.5Q50 70 63 75.5Q57 83 50 83Q43 83 37 75.5Z" fill="#C54879"/><path d="M14 51q3 7 9 5" stroke="#17171C" stroke-width="4"/><path d="M86 51q-3 7-9 5" stroke="#17171C" stroke-width="4"/></svg></span></span></span></div>
   </footer>
 </div>
 
@@ -5338,7 +5338,7 @@
         <div class="foot2-bar">
           <span class="foot2-copy">© 2026 Saiky Desai<span class="foot2-sep"></span>Built in Bengaluru 🇮🇳</span>
         </div>
-        <div class="foot-wordmark" aria-hidden="true"><span class="fwm-text">Saiky Desai<span class="fwm-dot fwm-dot--smile"><span class="fwm-smile"><span class="fwm-smile-grain"></span><svg viewBox="14 14 72 72" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M27 29q8-8 17-2" stroke="#17171C" stroke-width="3.6"/><path d="M57 25q9-6 17 2" stroke="#17171C" stroke-width="3.6"/><ellipse cx="37" cy="45" rx="9.5" ry="12.5" fill="#F8F7F4" stroke="#17171C" stroke-width="3.2"/><ellipse cx="63" cy="43" rx="9.5" ry="12.5" fill="#F8F7F4" stroke="#17171C" stroke-width="3.2"/><ellipse class="fs-p" cx="41.5" cy="47.5" rx="5" ry="7" fill="#17171C"/><ellipse class="fs-p" cx="67.5" cy="45.5" rx="5" ry="7" fill="#17171C"/><circle cx="43.4" cy="44.6" r="1.7" fill="#F8F7F4"/><circle cx="69.4" cy="42.6" r="1.7" fill="#F8F7F4"/><path d="M35 64q15 15 31 0" stroke="#17171C" stroke-width="3.8"/><path d="M66 64q3.5-1 4.5-4.5" stroke="#17171C" stroke-width="3"/><path d="M35 64q-3.2-.6-4.2-3.6" stroke="#17171C" stroke-width="3"/><circle cx="27" cy="60" r="4.2" fill="#E46B5D" opacity=".35" stroke="none"/><circle cx="74" cy="58" r="4.2" fill="#E46B5D" opacity=".35" stroke="none"/></svg></span></span></span></div>
+        <div class="foot-wordmark" aria-hidden="true"><span class="fwm-text">Saiky Desai<span class="fwm-dot fwm-dot--smile"><span class="fwm-smile"><span class="fwm-smile-grain"></span><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse class="fs-e" cx="35" cy="36" rx="8" ry="12.5" fill="#17171C"/><ellipse class="fs-e" cx="65" cy="36" rx="8" ry="12.5" fill="#17171C"/><circle cx="37.5" cy="31" r="2.6" fill="#F8F7F4"/><circle cx="67.5" cy="31" r="2.6" fill="#F8F7F4"/><path d="M19 54Q50 96 81 54Q50 66 19 54Z" fill="#17171C"/><path d="M37 75.5Q50 70 63 75.5Q57 83 50 83Q43 83 37 75.5Z" fill="#C54879"/><path d="M14 51q3 7 9 5" stroke="#17171C" stroke-width="4"/><path d="M86 51q-3 7-9 5" stroke="#17171C" stroke-width="4"/></svg></span></span></span></div>
   </footer>
 </div>
 
@@ -5650,7 +5650,7 @@
         <div class="foot2-bar">
           <span class="foot2-copy">© 2026 Saiky Desai<span class="foot2-sep"></span>Built in Bengaluru 🇮🇳</span>
         </div>
-        <div class="foot-wordmark" aria-hidden="true"><span class="fwm-text">Saiky Desai<span class="fwm-dot fwm-dot--smile"><span class="fwm-smile"><span class="fwm-smile-grain"></span><svg viewBox="14 14 72 72" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M27 29q8-8 17-2" stroke="#17171C" stroke-width="3.6"/><path d="M57 25q9-6 17 2" stroke="#17171C" stroke-width="3.6"/><ellipse cx="37" cy="45" rx="9.5" ry="12.5" fill="#F8F7F4" stroke="#17171C" stroke-width="3.2"/><ellipse cx="63" cy="43" rx="9.5" ry="12.5" fill="#F8F7F4" stroke="#17171C" stroke-width="3.2"/><ellipse class="fs-p" cx="41.5" cy="47.5" rx="5" ry="7" fill="#17171C"/><ellipse class="fs-p" cx="67.5" cy="45.5" rx="5" ry="7" fill="#17171C"/><circle cx="43.4" cy="44.6" r="1.7" fill="#F8F7F4"/><circle cx="69.4" cy="42.6" r="1.7" fill="#F8F7F4"/><path d="M35 64q15 15 31 0" stroke="#17171C" stroke-width="3.8"/><path d="M66 64q3.5-1 4.5-4.5" stroke="#17171C" stroke-width="3"/><path d="M35 64q-3.2-.6-4.2-3.6" stroke="#17171C" stroke-width="3"/><circle cx="27" cy="60" r="4.2" fill="#E46B5D" opacity=".35" stroke="none"/><circle cx="74" cy="58" r="4.2" fill="#E46B5D" opacity=".35" stroke="none"/></svg></span></span></span></div>
+        <div class="foot-wordmark" aria-hidden="true"><span class="fwm-text">Saiky Desai<span class="fwm-dot fwm-dot--smile"><span class="fwm-smile"><span class="fwm-smile-grain"></span><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse class="fs-e" cx="35" cy="36" rx="8" ry="12.5" fill="#17171C"/><ellipse class="fs-e" cx="65" cy="36" rx="8" ry="12.5" fill="#17171C"/><circle cx="37.5" cy="31" r="2.6" fill="#F8F7F4"/><circle cx="67.5" cy="31" r="2.6" fill="#F8F7F4"/><path d="M19 54Q50 96 81 54Q50 66 19 54Z" fill="#17171C"/><path d="M37 75.5Q50 70 63 75.5Q57 83 50 83Q43 83 37 75.5Z" fill="#C54879"/><path d="M14 51q3 7 9 5" stroke="#17171C" stroke-width="4"/><path d="M86 51q-3 7-9 5" stroke="#17171C" stroke-width="4"/></svg></span></span></span></div>
   </footer>
 </div>
 </div>
