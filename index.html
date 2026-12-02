@@ -93,6 +93,13 @@
     :root[data-theme="dark"] .theme-dot:hover .sunmoon{transform:rotate(-12deg);}
   }
 
+  /* toggle becomes a pill: disc + current-mode label */
+  .theme-dot{width:auto;min-width:40px;border-radius:999px;padding:0 15px 0 9px;gap:8px;}
+  .theme-lbl{display:inline-grid;justify-items:start;font-family:var(--font-mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:1;}
+  .theme-lbl > span{grid-area:1/1;transition:opacity .3s ease, transform .4s cubic-bezier(.22,1,.36,1);}
+  .theme-lbl .tl-dark{opacity:0;transform:translateY(6px);}
+  :root[data-theme="dark"] .theme-lbl .tl-light{opacity:0;transform:translateY(-6px);}
+  :root[data-theme="dark"] .theme-lbl .tl-dark{opacity:1;transform:none;}
   /* abstract half-and-half disc: paper half + ink half; spins 180° on toggle */
   .sunmoon{width:22px;height:22px;overflow:visible;
     transition:transform .6s cubic-bezier(.34,1.56,.64,1);}
@@ -4100,7 +4107,7 @@
     .navbar.open .navlinks a:last-child{border-bottom:none;}
     .navlinks a{font-size:17px;padding:12px 0;width:100%;}
     .say-hi{font-size:14px;padding:9px 18px;}
-    .theme-dot{width:36px;height:36px;}
+    .theme-dot{width:auto;height:36px;}
   }
   @media (max-width:560px){
     .wrap{padding:0 20px;}
@@ -4653,6 +4660,7 @@
               <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
             </g>
           </svg>
+          <span class="theme-lbl" aria-hidden="true"><span class="tl-light">Light</span><span class="tl-dark">Dark</span></span>
         </button>
         <button class="say-hi" data-book>Let's talk <span class="cta-arrow">→</span></button>
       </div>
