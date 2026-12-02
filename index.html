@@ -4649,7 +4649,10 @@
 <button class="fnav-btn" id="fnavBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="fnavPanel"><span class="fnav-lines" aria-hidden="true"><i></i><i></i></span></button>
 <div class="fnav-scrim" id="fnavScrim" aria-hidden="true"></div>
 <aside class="fnav-panel" id="fnavPanel" aria-label="Menu" aria-hidden="true">
-  <div class="fnav-lbl">Navigation</div>
+  <div class="fnav-actions">
+      <button class="theme-dot fnav-theme" type="button" aria-label="Toggle dark mode"><svg class="sunmoon halfmoon" viewBox="0 0 24 24" aria-hidden="true"><g class="hm-disc"><path class="hm-light" d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/><path class="hm-dark" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg><span class="theme-lbl" aria-hidden="true"><span class="tl-dark">Dark</span><span class="tl-light">Light</span></span></button>
+      <button class="say-hi" data-book>Let's talk <span class="sh-orb" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    </div>
   <div class="fnav-rule"></div>
   <nav class="fnav-links">
     <a data-view="home" data-k="home">Home</a>
@@ -4658,10 +4661,6 @@
     <a data-view="brand" data-k="brand">Brand</a>
   </nav>
   <div class="fnav-foot">
-    <div class="fnav-actions">
-      <button class="say-hi" data-book>Let's talk <span class="sh-orb" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-      <button class="theme-dot fnav-theme" type="button" aria-label="Toggle dark mode"><svg class="sunmoon halfmoon" viewBox="0 0 24 24" aria-hidden="true"><g class="hm-disc"><path class="hm-light" d="M12 3.5a8.5 8.5 0 0 0 0 17Z"/><path class="hm-dark" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg><span class="theme-lbl" aria-hidden="true"><span class="tl-dark">Dark</span><span class="tl-light">Light</span></span></button>
-    </div>
     <div class="fnav-lbl">Socials</div>
     <div class="fnav-socials">
       <a href="https://www.linkedin.com/in/saikiran-desai-33103764/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -12793,12 +12792,12 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   .fnav-open .fnav-scrim{opacity:1;pointer-events:auto;}
   .fnav-panel{position:fixed;top:0;right:0;bottom:0;z-index:310;width:min(620px,100vw);
     --ink:#F8F7F4;--ink-soft:#A6A3AD;--line:rgba(248,247,244,.14);--paper:#17171C;--paper-raised:#17171C;--accent:#BC80CC;
-    background:#17171C;color:var(--ink);box-shadow:inset 1px 0 0 rgba(248,247,244,.08);display:flex;flex-direction:column;padding:150px clamp(28px,6vw,96px) 52px;overflow-y:auto;
+    background:#17171C;color:var(--ink);box-shadow:inset 1px 0 0 rgba(248,247,244,.08);display:flex;flex-direction:column;padding:44px clamp(28px,6vw,96px) 52px;overflow-y:auto;
     clip-path:circle(0% at 100% 50%);visibility:hidden;
     transition:clip-path .8s cubic-bezier(.76,0,.24,1), visibility 0s linear .8s;}
   .fnav-open .fnav-panel{clip-path:circle(105% at 100% 50%);visibility:visible;transition:clip-path .8s cubic-bezier(.76,0,.24,1), visibility 0s;}
   .fnav-lbl{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
-  .fnav-rule{height:1px;background:var(--line);margin:18px 0 34px;}
+  .fnav-rule{height:1px;background:var(--line);margin:40px 0 44px;}
   .fnav-links{display:flex;flex-direction:column;gap:2px;}
   .fnav-links a{position:relative;align-self:flex-start;font-family:var(--font-display);font-weight:600;font-size:clamp(48px,6.2vw,76px);line-height:1.12;letter-spacing:-.03em;
     color:var(--ink);text-decoration:none;cursor:pointer;opacity:0;transform:translateY(28px);
@@ -12812,7 +12811,9 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   .fnav-open .fnav-links a:nth-child(3){transition-delay:.40s;} .fnav-open .fnav-links a:nth-child(4){transition-delay:.46s;}
   .fnav-foot{margin-top:auto;padding-top:48px;opacity:0;transform:translateY(16px);transition:opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1);}
   .fnav-open .fnav-foot{opacity:1;transform:none;transition-delay:.5s;}
-  .fnav-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:40px;}
+  .fnav-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;min-height:52px;}
+  .fnav-panel > .fnav-actions{opacity:0;transform:translateY(14px);transition:opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1);}
+  .fnav-open .fnav-panel > .fnav-actions{opacity:1;transform:none;transition-delay:.22s;}
   .fnav-panel .theme-dot{height:40px;}
   .fnav-socials{display:flex;flex-wrap:nowrap;gap:clamp(14px,2.4vw,30px);margin-top:16px;}
   .fnav-socials a{white-space:nowrap;}
@@ -12834,7 +12835,8 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     .fnav-btn{top:14px;right:14px;width:62px;height:62px;}
     .fnav-lines{width:24px;height:10px;} .fnav-lines i:nth-child(2){top:8.4px;}
     .fnav-btn.is-open .fnav-lines i:nth-child(1),.fnav-btn.is-open .fnav-lines i:nth-child(2){top:4.2px;}
-    .fnav-panel{padding:112px 24px 36px 52px;}
+    .fnav-panel{padding:26px 24px 36px 52px;}
+    .fnav-rule{margin:34px 0 36px;}
     .fnav-panel{padding-left:44px;}
     .fnav-socials{gap:12px;} .fnav-socials a{font-size:13.5px;gap:4px;} .fnav-socials a svg{width:9px;height:9px;}
     .fnav-mail{font-size:17px;}
