@@ -4660,6 +4660,7 @@
     <a data-view="work" data-k="work">Work</a>
     <a data-view="about" data-k="about">About</a>
     <a data-view="brand" data-k="brand">Brand</a>
+    <a data-resume-link data-k="resume" href="#" download="Saikiran Desai Resume_Walmart_2026 updated.pdf" rel="noopener">Résumé</a>
   </nav>
   <div class="fnav-foot">
     <div class="fnav-rule fnav-rule--foot"></div>
@@ -12805,8 +12806,8 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   .fnav-lbl{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
   .fnav-rule{height:1px;background:var(--line);margin:40px 0 44px;}
   /* links sit centred in the space between the top bar and the footer block — even breathing room above and below */
-  .fnav-links{display:flex;flex-direction:column;gap:clamp(4px,.9vh,12px);margin:auto 0;padding:clamp(28px,5vh,56px) 0;}
-  .fnav-links a{position:relative;align-self:flex-start;font-family:var(--font-display);font-weight:600;font-size:clamp(46px,min(6.2vw,8.4vh),76px);line-height:1.04;letter-spacing:-.03em;
+  .fnav-links{display:flex;flex-direction:column;gap:clamp(4px,.9vh,12px);margin:auto 0;padding:clamp(20px,4vh,56px) 0;}
+  .fnav-links a{position:relative;align-self:flex-start;font-family:var(--font-display);font-weight:600;font-size:clamp(40px,min(6.2vw,7.4vh),76px);line-height:1.04;letter-spacing:-.03em;
     color:var(--ink);text-decoration:none;cursor:pointer;opacity:0;transform:translateY(28px);
     transition:opacity .5s ease, transform .7s cubic-bezier(.22,1,.36,1), color .25s ease;}
   .fnav-links a::before{content:'';position:absolute;left:-34px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--ink);
@@ -12815,7 +12816,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   @media (hover:hover){ .fnav-links a:hover::before{transform:scale(1);} .fnav-links:hover a:not(:hover){color:var(--ink-soft);} }
   .fnav-open .fnav-links a{opacity:1;transform:none;}
   .fnav-open .fnav-links a:nth-child(1){transition-delay:.28s;} .fnav-open .fnav-links a:nth-child(2){transition-delay:.34s;}
-  .fnav-open .fnav-links a:nth-child(3){transition-delay:.40s;} .fnav-open .fnav-links a:nth-child(4){transition-delay:.46s;}
+  .fnav-open .fnav-links a:nth-child(3){transition-delay:.40s;} .fnav-open .fnav-links a:nth-child(4){transition-delay:.46s;} .fnav-open .fnav-links a:nth-child(5){transition-delay:.52s;}
   .fnav-foot{margin-top:0;padding-top:0;opacity:0;transform:translateY(16px);transition:opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1);}
   .fnav-open .fnav-foot{opacity:1;transform:none;transition-delay:.5s;}
   /* the theme switch sits in the panel's top bar, level with the close button — settings up top, actions below */
@@ -12856,6 +12857,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   .fnav-socials a svg{width:12px;height:12px;opacity:.5;transition:opacity .2s ease, transform .25s ease;}
   @media (hover:hover){ .fnav-socials a:hover svg{opacity:1;transform:translate(2px,-2px);} .fnav-socials a:hover{color:#BC80CC;} }
   html.fnav-lock{overflow:hidden;}
+  @media (max-height:740px) and (min-width:761px){ .fnav-msg{margin-top:22px;} .fnav-rule--foot{margin-bottom:18px;} .fnav-cta{margin-top:18px;} }
   @media (max-width:760px){
     .fnav-btn{top:14px;right:14px;width:62px;height:62px;}
     .fnav-lines{width:24px;height:10px;} .fnav-lines i:nth-child(2){top:8.4px;}
