@@ -4649,6 +4649,12 @@
 <button class="fnav-btn" id="fnavBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="fnavPanel"><span class="fnav-lines" aria-hidden="true"><i></i><i></i></span></button>
 <div class="fnav-scrim" id="fnavScrim" aria-hidden="true"></div>
 <aside class="fnav-panel" id="fnavPanel" aria-label="Menu" aria-hidden="true">
+  <div class="fnav-top">
+    <button class="fnav-switch fnav-theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="fs-track" aria-hidden="true"><span class="fs-knob"></span></span>
+        <span class="fs-lbl">Dark mode</span>
+      </button>
+  </div>
   <nav class="fnav-links">
     <a data-view="home" data-k="home">Home</a>
     <a data-view="work" data-k="work">Work</a>
@@ -4668,10 +4674,6 @@
     <div><button class="fnav-mail" type="button" data-copy="saikirandesai7@gmail.com" aria-label="Copy email address saikirandesai7@gmail.com">saikirandesai7@gmail.com <span class="fnav-mail-tag" aria-live="polite"><span class="fm-copy">Copy</span><span class="fm-done">Copied</span></span></button></div>
     <div class="fnav-cta">
       <button class="say-hi fnav-talk" data-book>Let's talk <span class="sh-orb" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-      <button class="fnav-switch fnav-theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
-        <span class="fs-track" aria-hidden="true"><span class="fs-knob"></span></span>
-        <span class="fs-lbl">Dark mode</span>
-      </button>
     </div>
   </div>
 </aside>
@@ -12815,7 +12817,8 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   .fnav-open .fnav-links a:nth-child(3){transition-delay:.40s;} .fnav-open .fnav-links a:nth-child(4){transition-delay:.46s;}
   .fnav-foot{margin-top:auto;padding-top:40px;opacity:0;transform:translateY(16px);transition:opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1);}
   .fnav-open .fnav-foot{opacity:1;transform:none;transition-delay:.5s;}
-  .fnav-top{display:flex;align-items:center;min-height:42px;opacity:0;transform:translateY(14px);transition:opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1);}
+  /* the theme switch sits in the panel's top bar, level with the close button — settings up top, actions below */
+  .fnav-top{position:absolute;top:45px;left:clamp(28px,6vw,96px);display:flex;align-items:center;min-height:38px;opacity:0;transform:translateY(14px);transition:opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1);}
   .fnav-open .fnav-top{opacity:1;transform:none;transition-delay:.22s;}
   /* light / dark switch */
   .fnav-switch{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--ink);font-family:var(--font-body);font-size:15px;font-weight:500;}
@@ -12857,6 +12860,7 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     .fnav-lines{width:24px;height:10px;} .fnav-lines i:nth-child(2){top:8.4px;}
     .fnav-btn.is-open .fnav-lines i:nth-child(1),.fnav-btn.is-open .fnav-lines i:nth-child(2){top:4.2px;}
     .fnav-panel{padding:104px 24px 36px 52px;}
+    .fnav-top{top:26px;left:44px;}
     .fnav-panel{padding-left:44px;}
     .fnav-socials{gap:12px;} .fnav-socials a{font-size:13.5px;gap:4px;} .fnav-socials a svg{width:9px;height:9px;}
     .fnav-mail{font-size:15px;} .fnav-msg{font-size:min(4.4vw,18px);margin-top:26px;}
