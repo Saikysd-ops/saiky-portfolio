@@ -12858,12 +12858,17 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   @media (hover:hover){ .fnav-socials a:hover svg{opacity:1;transform:translate(2px,-2px);} .fnav-socials a:hover{color:#BC80CC;} }
   html.fnav-lock{overflow:hidden;}
   @media (max-height:740px) and (min-width:761px){ .fnav-msg{margin-top:22px;} .fnav-rule--foot{margin-bottom:18px;} .fnav-cta{margin-top:18px;} }
+  /* phones & small tablets: the black circle is THE menu — always visible, replaces the old navbar burger + dropdown */
+  @media (max-width:880px){
+    .nav-toggle{display:none !important;}
+    .navbar .navlinks,.navbar .nav-right{display:none !important;}
+    .fnav-btn{top:10px;right:16px;width:54px;height:54px;}
+  }
   @media (max-width:760px){
-    .fnav-btn{top:14px;right:14px;width:62px;height:62px;}
     .fnav-lines{width:24px;height:10px;} .fnav-lines i:nth-child(2){top:8.4px;}
     .fnav-btn.is-open .fnav-lines i:nth-child(1),.fnav-btn.is-open .fnav-lines i:nth-child(2){top:4.2px;}
-    .fnav-panel{padding:64px 24px 32px 52px;}
-    .fnav-top{top:26px;left:44px;}
+    .fnav-panel{padding:56px 24px 32px 52px;}
+    .fnav-top{top:18px;left:44px;}
     .fnav-panel{padding-left:44px;}
     .fnav-socials{gap:12px;} .fnav-socials a{font-size:13.5px;gap:4px;} .fnav-socials a svg{width:9px;height:9px;}
     .fnav-mail{font-size:15px;} .fnav-msg{font-size:min(4.4vw,18px);margin-top:26px;}
@@ -12879,7 +12884,8 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
 (function(){
   var btn=document.getElementById('fnavBtn'), panel=document.getElementById('fnavPanel'), scrim=document.getElementById('fnavScrim'), nav=document.getElementById('navbar');
   if(!btn||!panel) return;
-  var open=false, ticking=false, SHOW=160;
+  var open=false, ticking=false, SHOW=160, small=window.matchMedia('(max-width:880px)');
+  if(small.addEventListener) small.addEventListener('change',function(){ req(); });
   function lum(c){ var m=c.match(/[\d.]+/g); if(!m) return null; if(m.length>3&&+m[3]<.5) return null;
     var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}; return .2126*f(+m[0])+.7152*f(+m[1])+.0722*f(+m[2]); }
   function behind(){ var r=btn.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
@@ -12893,10 +12899,13 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
     return lum(getComputedStyle(document.body).backgroundColor)||1; }
   function update(){ ticking=false;
     var on=window.scrollY>SHOW;
-    btn.classList.toggle('is-on',on||open);
+    btn.classList.toggle('is-on',on||open||small.matches);
     if(nav) nav.classList.toggle('fnav-away',on);
     if(!open){ var L=behind(); btn.classList.toggle('is-light',L!==null&&L<.25); } }
   function req(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  /* the intro loader covers the page at first paint — re-read the background once it has gone, and after view switches */
+  window.addEventListener('load',function(){ req(); setTimeout(req,1200); setTimeout(req,2600); setTimeout(req,4200); });
+  document.addEventListener('click',function(){ setTimeout(req,700); setTimeout(req,1600); });
   window.addEventListener('scroll',req,{passive:true}); window.addEventListener('resize',req);
   new MutationObserver(req).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   new MutationObserver(req).observe(document.body,{attributes:true,attributeFilter:['class']});
