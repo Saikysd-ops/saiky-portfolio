@@ -2448,6 +2448,13 @@
   .testi-quote{margin:0 0 28px;}
   .testi-lead{display:block;font-family:var(--font-display);font-weight:500;font-size:clamp(22px,1.75vw,25px);line-height:1.2;letter-spacing:-.004em;color:var(--ink);margin-bottom:14px;}
   .testi-rest{display:block;font-family:var(--font-body);font-size:15px;line-height:1.55;color:var(--ink-soft);}
+  /* long quotes show the first 12 lines; "Read more" opens the rest (the words stay whole, the cards stay even) */
+  .testi-rest.is-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:12;overflow:hidden;}
+  .testi-slide.is-open .testi-rest.is-clamp{-webkit-line-clamp:unset;display:block;}
+  .testi-more{align-self:flex-start;margin:-14px 0 26px;padding:0;background:none;border:0;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink);display:inline-flex;align-items:center;gap:8px;}
+  .testi-more i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);font-size:12px;transition:transform .3s ease;}
+  @media (hover:hover){ .testi-more:hover i{border-color:var(--ink);} }
   /* one fixed-height author block: photo and name land on the same line on every card, even when a role wraps */
   .testi-person{margin-top:auto;display:flex;align-items:flex-start;gap:14px;min-height:68px;}
   .testi-avatar-wrap{width:56px;height:56px;flex-shrink:0;border-radius:50%;overflow:hidden;}
@@ -5574,6 +5581,14 @@
   <section class="testimonials-sec" id="testimonials">
     <h2 class="testi-head">In their <span class="case-gradient gw">words</span></h2>
     <div class="testi-track" id="testiTrack" role="region" aria-label="Testimonials" tabindex="0">
+      <article class="testi-slide">
+        <div class="testi-eyebrow">Walmart Sourcing</div>
+        <blockquote class="testi-quote"><span class="testi-lead">“I've had the pleasure of partnering with Saikiran on several product initiatives at Walmart,</span> <span class="testi-rest">and he is a fantastic design partner who brings creativity, thoughtfulness, and a genuinely collaborative approach to his work. One of Saikiran's greatest strengths is his ability to manage multiple complex deliverables in parallel while consistently bringing fresh ideas and creative solutions to the table. He looks beyond the immediate requirements, considers the broader user experience, and balances design innovation with practical implementation. I particularly appreciate his ability to build strong relationships across Product and Engineering. He proactively works with engineering partners to clarify design intent, resolve challenges, and keep things moving without compromising the quality of the experience. Saikiran is dependable, receptive to feedback, and always willing to explore different approaches to find the right solution. I genuinely enjoy working with him and appreciate the positive energy he brings to our partnership. He would be a valuable addition to any product and design team.”</span></blockquote>
+        <div class="testi-person">
+          <div class="testi-avatar-wrap"><img class="testi-avatar" src="assets/images/testimonial-audrey-cartwright.jpg" alt="Audrey Cartwright"></div>
+          <div><div class="testi-name">Audrey Cartwright</div><div class="testi-title">Senior Manager, Product Management · Sourcing</div></div>
+        </div>
+      </article>
       <article class="testi-slide">
         <div class="testi-eyebrow">Walmart Sourcing</div>
         <blockquote class="testi-quote"><span class="testi-lead">“One thing that sets Saiky apart is his product thinking.</span> <span class="testi-rest">He works hand-in-hand with product, business and engineering folks to shape them. Across multiple initiatives, he has brought structure and clarity to complex, evolving problems. His ability to make complex ideas visible early has made him a catalyst for alignment, not just a producer of screens. This earned a Bravo Award for his ownership and consistent impact. He takes on hard, ambiguous problems, brings people together around them, and sees the work through to completion. Any team would be fortunate to have him.”</span></blockquote>
@@ -12938,6 +12953,23 @@ document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.
   panel.querySelector('.fnav-theme').addEventListener('click',function(e){ e.stopPropagation(); var t=document.getElementById('themeToggle'); t&&t.click(); });
   panel.addEventListener('click',function(e){ if(e.target.closest('.fnav-theme')) return; if(e.target.closest('a,[data-book]')) setTimeout(function(){ setOpen(false); },60); });
   req();
+})();
+</script>
+<script>
+/* testimonials: clamp only the quotes that run long, and give those a Read more / Read less toggle */
+(function(){
+  function setup(){ [].forEach.call(document.querySelectorAll('.testi-slide'),function(sl){
+    var r=sl.querySelector('.testi-rest'); if(!r||sl.querySelector('.testi-more')) return;
+    r.classList.add('is-clamp');
+    if(r.scrollHeight<=r.clientHeight+2){ r.classList.remove('is-clamp'); return; }
+    var b=document.createElement('button'); b.type='button'; b.className='testi-more'; b.setAttribute('aria-expanded','false');
+    b.innerHTML='<span>Read more</span><i aria-hidden="true">+</i>';
+    sl.querySelector('.testi-quote').insertAdjacentElement('afterend',b);
+    b.addEventListener('click',function(){ var o=sl.classList.toggle('is-open'); b.setAttribute('aria-expanded',o);
+      b.firstChild.textContent=o?'Read less':'Read more'; b.lastChild.textContent=o?'−':'+'; }); }); }
+  function go(){ var t=document.getElementById('testiTrack'); if(!t) return;
+    if(t.offsetParent) setup(); else { var mo=new MutationObserver(function(){ if(t.offsetParent){ mo.disconnect(); setup(); } }); mo.observe(document.body,{attributes:true,attributeFilter:['class']}); } }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
 </body>
